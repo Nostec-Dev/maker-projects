@@ -7,6 +7,15 @@ Página: https://nostec-dev.github.io/maker-projects/
 - **Proyecto en proceso:** [NST-FRC32](https://github.com/Nostec-Dev/NST-FRC32), tarjeta de control de una recicladora de botellas PET en filamento.
 - **Desarrollos a medida:** proyectos por encargo, cada uno documentado con su hardware, firmware e interfaz. No se nombra al cliente.
 
+## Proyecto académico: GasShield 5LP
+
+Shield de monitoreo de CO (sensor MQ-7) para PSoC 5LP, Universidad Surcolombiana, 2026. Carpeta [`02-gasshield-5lp/`](02-gasshield-5lp/) con fotos y PDFs de documentación y bitácora.
+
+- **V1.0:** prototipo monocapa fabricado en fresadora CNC (FlatCAM + Mach3), probado.
+- **V2.0 / V2.1:** rediseño a doble capa FR-4 para ensamblaje SMD en JLCPCB, cotizado (USD 29,98 → USD 15,65), no fabricado.
+
+Equipo: [Ximena del Rocío Moreno](https://ximenamoreno24.github.io/portafolio-analogica/) · [David Santiago Mondragón](https://mondraaa.github.io/PORTAFOLIO/) · [Juan Sebastián Meneses](https://juansebastian09.github.io/JuanSMeneses/) · [Jhoan Sebastián Quiza](https://jhoan-1.github.io/portafolioSebastianQuiza/) · Hugo Andrés Llanos Benítez.
+
 ## Desarrollos a medida
 
 | Código | Proyecto | Aplicación | Documentación |

@@ -211,6 +211,58 @@ input[type="search"]::placeholder { color: var(--faint); }
 .links a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .empty { color: var(--faint); font: 13px var(--font-mono); padding: 24px 0; }
 
+/* GasShield 5LP: dos versiones */
+.vtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
+.vtabs button {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  font: 500 13px/1 var(--font-sans); padding: 11px 14px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.vtabs button b { font: 600 11px/1 var(--font-mono); color: var(--pad-ink); background: var(--pad); padding: 4px 6px; border-radius: 3px; }
+.vtabs button:hover { color: var(--ink); }
+.vtabs button[aria-selected="true"] { background: var(--surface-2); color: var(--ink); border-color: var(--accent); }
+.version { margin-top: 24px; display: grid; gap: 32px; }
+.version[hidden] { display: none; }
+.vhead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 880px) { .vhead { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.state { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--font-mono); padding: 7px 10px; border-radius: 999px; width: fit-content; }
+.state i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.state.ok { color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); background: color-mix(in srgb, var(--good) 10%, transparent); }
+.state.quote { color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.hero-shot { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.hero-shot img { display: block; width: 100%; height: auto; }
+.hero-shot figcaption, .gal figcaption { font: 12px/1.4 var(--font-mono); color: var(--faint); padding: 10px 12px; border-top: 1px solid var(--line); }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.gal figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); display: grid; grid-template-rows: auto 1fr; }
+.gal a { display: block; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
+.gal img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.gal .fit img { object-fit: contain; background: #fff; }
+.gal a:hover img { transform: scale(1.03); }
+.wide { grid-column: 1 / -1; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+.tbl th, .tbl td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl thead th { font: 500 11.5px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); background: var(--surface); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl td { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tbl td:first-child { color: var(--ink); }
+.tbl td.hi { color: var(--good); font-weight: 500; }
+.tbl td.best { color: var(--pad); font-weight: 600; }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 760px) { .cols2 { grid-template-columns: minmax(0, 1fr); } }
+.note { font: 12px/1.5 var(--font-mono); color: var(--faint); margin: 0; }
+
+/* Equipo */
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 14px; margin-top: 28px; }
+.member { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.member.me { border-color: color-mix(in srgb, var(--pad) 45%, var(--line)); }
+.member .who { display: flex; align-items: center; gap: 10px; }
+.member .ini { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--pad-ink); background: var(--pad); flex: none; }
+.member h3 { margin: 0; font: 600 15.5px/1.25 var(--font-sans); }
+.member p { margin: 0; color: var(--muted); font-size: 14px; }
+.member .links { padding-top: 12px; }
+.member .links a { font-size: 13px; padding: 9px 12px; }
+
 /* Sobre mi y habilidades */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; margin-top: 28px; }
 @media (max-width: 880px) { .about { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
@@ -249,6 +301,8 @@ footer a:hover { color: var(--ink); }
     <ul>
       <li><a href="#destacado">En proceso</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#gasshield">GasShield</a></li>
+      <li><a href="#equipo">Equipo</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -265,7 +319,7 @@ footer a:hover { color: var(--ink); }
       <a class="btn" href="#proyectos">Todos los proyectos</a>
     </div>
     <div class="tools" aria-label="Herramientas">
-      <span class="chip">ESP32 / ESP32-S3</span><span class="chip">PSoC 5LP</span><span class="chip">Arduino · PlatformIO</span><span class="chip">EasyEDA</span><span class="chip">Impresión 3D</span><span class="chip">Control PID</span><span class="chip">Bluetooth BLE</span>
+      <span class="chip">ESP32 / ESP32-S3</span><span class="chip">PSoC 5LP</span><span class="chip">Arduino · PlatformIO</span><span class="chip">EasyEDA</span><span class="chip">Fresado CNC</span><span class="chip">Impresión 3D</span><span class="chip">Control PID</span><span class="chip">Bluetooth BLE</span>
     </div>
   </div>
 </header>
@@ -353,6 +407,254 @@ footer a:hover { color: var(--ink); }
     </div>
   </section>
 
+  <section id="gasshield" aria-labelledby="t-gas">
+    <div class="inner">
+      <span class="tag"><span class="ref">U2</span> Proyecto académico · Universidad Surcolombiana · 2026</span>
+      <h2 class="sec" id="t-gas">GasShield 5LP: monitoreo de monóxido de carbono para PSoC 5LP</h2>
+      <p class="sec-lead">Tarjeta de expansión para el kit CY8CKIT-059 que mide CO con el sensor MQ-7 y avisa con un semáforo de LEDs. Nació por los hornos de calcinación de biomasa del Laboratorio de Aguas, donde no había ningún instrumento de monitoreo ambiental. El proyecto tuvo dos etapas: un prototipo funcional fabricado en CNC y un rediseño industrial para ensamblaje SMD.</p>
+
+      <div class="vtabs" role="tablist" aria-label="Versiones del GasShield">
+        <button type="button" role="tab" id="tab-v1" aria-controls="v1" aria-selected="true"><b>V1</b>Prototipo fabricado en CNC</button>
+        <button type="button" role="tab" id="tab-v2" aria-controls="v2" aria-selected="false"><b>V2</b>Diseño SMD y cotización</button>
+      </div>
+
+      <!-- ===================== VERSION 1 ===================== -->
+      <div class="version" id="v1" role="tabpanel" aria-labelledby="tab-v1">
+        <div class="vhead">
+          <figure class="hero-shot">
+            <a href="02-gasshield-5lp/img/v1-fresado-cnc.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-fresado-cnc.jpg" alt="Fresadora CNC aislando las pistas de la placa de cobre del shield de CO" width="1188" height="891" loading="lazy"></a>
+            <figcaption>Fresado de pistas por aislamiento en la CNC</figcaption>
+          </figure>
+
+          <div class="case">
+            <div>
+              <span class="state ok"><i></i>Fabricado y probado</span>
+              <h3 style="margin-top:12px">V1.0 · Producto mínimo viable</h3>
+              <div class="kicker">PCB monocapa · fabricada por mí en fresadora CNC · componentes THT</div>
+            </div>
+
+            <div class="specs">
+              <div class="spec"><b>80 × 50 mm</b><span>PCB monocapa</span></div>
+              <div class="spec"><b>MQ-7</b><span>Sensor de CO</span></div>
+              <div class="spec"><b>5 V / 1,4 V</b><span>Ciclo del calefactor</span></div>
+              <div class="spec"><b>60 s / 90 s</b><span>Purga / sensado</span></div>
+              <div class="spec"><b>+1,75 V</b><span>Excursión ante gas</span></div>
+              <div class="spec"><b>≈ 10 s</b><span>Hasta alerta roja</span></div>
+            </div>
+
+            <div>
+              <h4>Fabricación</h4>
+              <ul>
+                <li><strong>Diseño:</strong> esquemático y ruteo en EasyEDA, pistas de 0,8 mm pensadas para fresado.</li>
+                <li><strong>CAM:</strong> Gerber procesados en FlatCAM y fresado en Mach3 con broca en V de 0,1 mm a 30°.</li>
+                <li><strong>Perforado y ensamble:</strong> 45 agujeros de 0,75 mm, soldadura THT y adaptador mecánico para el sensor.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cols2">
+          <div class="case">
+            <div>
+              <h4>Desafío técnico</h4>
+              <p>El MQ-7 necesita que su calefactor alterne entre 5 V durante 60 s (purga) y 1,4 V durante 90 s (sensado), todo desde una alimentación externa de 5 V y sin meter ruido en el ADC de la PSoC. La meta era una variación mínima de 0,5 V en la señal ante CO.</p>
+            </div>
+            <div>
+              <h4>Decisiones de diseño</h4>
+              <ul>
+                <li><strong>Sin LM317:</strong> se descartó porque necesita más de 7 V de entrada.</li>
+                <li><strong>Sin PWM directo:</strong> el ruido de conmutación contaminaba la lectura del ADC.</li>
+                <li><strong>BJT 2N2222A:</strong> con resistencia limitadora fija ≈ 1,43 V en la fase baja.</li>
+                <li><strong>Semáforo:</strong> verde &lt; 30 ppm, amarillo 30–87 ppm y rojo por encima, con umbrales ajustados a referencias de la OMS.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="case">
+            <div>
+              <h4>Especificación frente a medición en la PCB</h4>
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Criterio</th><th>Especificación</th><th>Medido</th></tr></thead>
+                  <tbody>
+                    <tr><td>Consumo purga / sensado</td><td>≤ 200 mA</td><td class="hi">140,2 / 47,5 mA</td></tr>
+                    <tr><td>Calefactor fase alta</td><td>4,7 ± 0,3 V</td><td class="hi">4,59 V</td></tr>
+                    <tr><td>Calefactor fase baja</td><td>1,4 ± 0,1 V</td><td class="hi">1,39 V</td></tr>
+                    <tr><td>Temporización</td><td>60 s / 90 s</td><td class="hi">≈ 60 s / ≈ 90 s</td></tr>
+                    <tr><td>Excursión ante gas</td><td>≥ 0,5 V</td><td class="hi">+1,75 V</td></tr>
+                    <tr><td>Alerta visual</td><td>Paso a rojo</td><td class="hi">≈ 10 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="note">En protoboard la línea base fue de 0,925 a 0,941 V en aire limpio. Los valores en ppm son estimaciones del firmware sin calibración certificada.</p>
+          </div>
+        </div>
+
+        <div class="case">
+          <div>
+            <h4>Problemas encontrados y cómo se resolvieron</h4>
+            <ul>
+              <li><strong>LED verde siempre encendido:</strong> el emisor del transistor quedó flotante; se conectó a GND.</li>
+              <li><strong>Lectura inicial de ≈ 99 ppm en aire limpio:</strong> faltaba el factor de normalización del fabricante (÷ 27,5).</li>
+              <li><strong>Umbrales poco sensibles (35 y 100 ppm):</strong> se bajaron a 30 y 87 ppm.</li>
+              <li><strong>Pérdida de sensibilidad tras barnizar la placa:</strong> los solventes de la laca afectaron la malla catalítica del sensor; se corrigió con curado térmico y se definió barnizar antes de montar el MQ-7.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gal">
+          <figure><a href="02-gasshield-5lp/img/v1-placa-fresada.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-placa-fresada.jpg" alt="Placa de cobre recién fresada y perforada" loading="lazy"></a><figcaption>Placa fresada y perforada</figcaption></figure>
+          <figure><a href="02-gasshield-5lp/img/v1-ensamblada.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-ensamblada.jpg" alt="Shield ensamblado con el sensor MQ-7 y los LEDs del semáforo" loading="lazy"></a><figcaption>Prototipo ensamblado</figcaption></figure>
+          <figure><a href="02-gasshield-5lp/img/v1-mediciones.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-mediciones.jpg" alt="Medición de tensión y corriente del calefactor" loading="lazy"></a><figcaption>Mediciones del calefactor</figcaption></figure>
+          <figure><a href="02-gasshield-5lp/img/v1-prueba-humo.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-prueba-humo.jpg" alt="Secuencia de prueba con humo: verde, rojo y de vuelta a verde" loading="lazy"></a><figcaption>Prueba con humo: verde → rojo → verde</figcaption></figure>
+          <figure class="fit"><a href="02-gasshield-5lp/img/v1-esquematico.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-esquematico.jpg" alt="Esquemático del shield V1 en EasyEDA" loading="lazy"></a><figcaption>Esquemático (EasyEDA)</figcaption></figure>
+          <figure class="fit"><a href="02-gasshield-5lp/img/v1-layout.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-layout.jpg" alt="Ruteo monocapa de 80 por 50 milímetros" loading="lazy"></a><figcaption>Ruteo monocapa para CNC</figcaption></figure>
+          <figure class="fit"><a href="02-gasshield-5lp/img/v1-telemetria.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-telemetria.jpg" alt="Datos por puerto serie mostrando el cruce de umbrales" loading="lazy"></a><figcaption>Telemetría por puerto serie</figcaption></figure>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="02-gasshield-5lp/docs/v1-documentacion.pdf" target="_blank" rel="noopener">Documentación V1 (PDF)</a>
+          <a class="btn" href="02-gasshield-5lp/docs/v1-bitacora.pdf" target="_blank" rel="noopener">Bitácora V1 (PDF)</a>
+        </div>
+      </div>
+
+      <!-- ===================== VERSION 2 ===================== -->
+      <div class="version" id="v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
+        <div class="vhead">
+          <figure class="hero-shot">
+            <a href="02-gasshield-5lp/img/v2-versiones.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-versiones.jpg" alt="Comparación de la placa V1 fresada con los diseños V2.0 azul y V2.1 verde" width="1400" height="466" loading="lazy" style="background:#fff"></a>
+            <figcaption>De la V1 fresada a los diseños V2.0 (azul) y V2.1 (verde)</figcaption>
+          </figure>
+
+          <div class="case">
+            <div>
+              <span class="state quote"><i></i>Diseñado y cotizado · no fabricado</span>
+              <h3 style="margin-top:12px">V2 · Diseño para manufactura (DFM)</h3>
+              <div class="kicker">PCB doble capa FR-4 · ensamblaje SMT en JLCPCB · ERC y DRC sin errores</div>
+            </div>
+
+            <div class="specs">
+              <div class="spec"><b>2 capas</b><span>FR-4</span></div>
+              <div class="spec"><b>2 sensores</b><span>MQ-7 · MQ-9</span></div>
+              <div class="spec"><b>AO3400A</b><span>MOSFET canal N</span></div>
+              <div class="spec"><b>24</b><span>Mejoras trazadas</span></div>
+              <div class="spec"><b>USD 15,65</b><span>Lote V2.1</span></div>
+              <div class="spec"><b>−47,8 %</b><span>Frente a V2.0</span></div>
+            </div>
+
+            <div>
+              <h4>Objetivo</h4>
+              <p>Llevar el prototipo a una placa lista para ensamblaje SMT: fase alta del calefactor regulada en 5,0 ± 0,1 V, ERC y DRC sin errores y un costo de lote menor a USD 20 sin cupones.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cols2">
+          <div class="case">
+            <div>
+              <h4>Qué cambia frente a la V1</h4>
+              <ul>
+                <li><strong>MOSFET AO3400A</strong> en lugar del 2N2222A: menor caída en la fase alta del calefactor.</li>
+                <li><strong>Segundo canal de sensado</strong> para tener dos sensores en la misma placa.</li>
+                <li><strong>Zumbador piezoeléctrico</strong> como alerta sonora además del semáforo.</li>
+                <li><strong>Bus I2C</strong> para conectar una pantalla LCD.</li>
+                <li><strong>Selector de modo</strong> por jumper: DEMO (1 s) y NORMAL (60/90 s).</li>
+                <li><strong>Fusible</strong> de protección en la entrada.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Cómo se bajó el costo (V2.0 → V2.1)</h4>
+              <p>En la cotización de la V2.0, los cargos por piezas Extended de JLCPCB eran el 41 % del total. En la V2.1 se reemplazaron las 18 referencias Extended por equivalentes del catálogo Basic:</p>
+              <ul style="margin-top:8px">
+                <li>Arreglo de tres resistores SMD en paralelo para la etapa de potencia en fase baja.</li>
+                <li>Divisor de tensión fijo calibrado.</li>
+                <li>Bornera de alimentación estándar.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="case">
+            <div>
+              <h4>Comparación de versiones</h4>
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Criterio</th><th>V1.0 CNC</th><th>V2.0 Industrial</th><th>V2.1 Optimizada</th></tr></thead>
+                  <tbody>
+                    <tr><td>Tecnología</td><td>1 capa fresada</td><td>2 capas FR-4</td><td>2 capas FR-4</td></tr>
+                    <tr><td>Sensores</td><td>1</td><td>2</td><td>2</td></tr>
+                    <tr><td>Conmutación</td><td>BJT 2N2222A</td><td>MOSFET AO3400A</td><td>MOSFET AO3400A</td></tr>
+                    <tr><td>Piezas Extended</td><td>No aplica (THT)</td><td>18</td><td class="best">0</td></tr>
+                    <tr><td>Costo de lote</td><td>Fabricación local</td><td>USD 29,98</td><td class="best">USD 15,65</td></tr>
+                    <tr><td>Estado</td><td>Fabricada y probada</td><td>Cotizada</td><td>Cotizada</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="note">Cotización en JLCPCB para 5 PCB, 2 de ellas con ensamblaje SMD, sin cupones. No incluye componentes THT ni envío.</p>
+          </div>
+        </div>
+
+        <div class="gal">
+          <figure class="fit wide"><a href="02-gasshield-5lp/img/v2-costos.jpg" target="_blank" rel="noopener" style="aspect-ratio:auto"><img src="02-gasshield-5lp/img/v2-costos.jpg" alt="Gráfico de barras del costo por concepto: V2.0 USD 29,98 y V2.1 USD 15,65 frente al límite de USD 20" loading="lazy"></a><figcaption>Desglose de la cotización en JLCPCB frente al límite de USD 20</figcaption></figure>
+          <figure class="fit"><a href="02-gasshield-5lp/img/v2-serigrafia.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-serigrafia.jpg" alt="Serigrafía de advertencia, guía del jumper MODE y rótulos de la placa" loading="lazy"></a><figcaption>Serigrafía y rótulos</figcaption></figure>
+          <figure class="fit"><a href="02-gasshield-5lp/img/v2-gerber.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-gerber.jpg" alt="Revisión de Gerber antes y después de corregir las pistas de los LEDs" loading="lazy"></a><figcaption>Revisión de Gerber (DFM)</figcaption></figure>
+          <figure class="fit"><a href="02-gasshield-5lp/img/v2-vin-mode.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-vin-mode.jpg" alt="Corrección de las entradas VIN y MODE en la capa superior" loading="lazy"></a><figcaption>Corrección de VIN y MODE</figcaption></figure>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="02-gasshield-5lp/docs/v2-documentacion.pdf" target="_blank" rel="noopener">Documentación V2 (PDF)</a>
+          <a class="btn" href="02-gasshield-5lp/docs/v2-bitacora.pdf" target="_blank" rel="noopener">Bitácora V2 (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo" aria-labelledby="t-equipo">
+    <div class="inner">
+      <span class="tag"><span class="ref">J3</span> Equipo GasShield 5LP</span>
+      <h2 class="sec" id="t-equipo">Equipo de trabajo</h2>
+      <p class="sec-lead">Todos participamos de forma transversal en análisis, diseño, montaje, pruebas y documentación. Cada integrante publica el proyecto en su propio portafolio.</p>
+      <div class="team">
+        <article class="member me">
+          <div class="who"><span class="ini">HL</span><h3>Hugo Andrés Llanos Benítez</h3></div>
+          <p>Fabricación de la V1 en fresadora CNC, análisis técnico, validación experimental y consolidación de resultados.</p>
+          <div class="links"><a class="primary" href="#gasshield">Este portafolio</a></div>
+        </article>
+        <article class="member">
+          <div class="who"><span class="ini">XM</span><h3>Ximena del Rocío Moreno</h3></div>
+          <p>Diseño analógico y esquemático, manufactura CNC, firmware PSoC 5LP, gestión DFM y documentación.</p>
+          <div class="links">
+            <a class="primary" href="https://ximenamoreno24.github.io/portafolio-analogica/#gasshield" target="_blank" rel="noopener">Portafolio</a>
+            <a href="https://github.com/ximenamoreno24/portafolio-analogica" target="_blank" rel="noopener">Repositorio</a>
+          </div>
+        </article>
+        <article class="member">
+          <div class="who"><span class="ini">DM</span><h3>David Santiago Mondragón</h3></div>
+          <p>Firmware de la PSoC: lectura por ADC, ciclo del calefactor y comunicación serial; pruebas y apoyo en la PCB.</p>
+          <div class="links">
+            <a class="primary" href="https://mondraaa.github.io/PORTAFOLIO/proyectos/gasshield.html" target="_blank" rel="noopener">Portafolio</a>
+            <a href="https://github.com/mondraaa/PORTAFOLIO" target="_blank" rel="noopener">Repositorio</a>
+          </div>
+        </article>
+        <article class="member">
+          <div class="who"><span class="ini">JM</span><h3>Juan Sebastián Meneses</h3></div>
+          <p>Diseño circuital, instrumentación, mediciones y revisión técnica.</p>
+          <div class="links">
+            <a class="primary" href="https://juansebastian09.github.io/JuanSMeneses/" target="_blank" rel="noopener">Portafolio</a>
+            <a href="https://github.com/juansebastian09/JuanSMeneses" target="_blank" rel="noopener">Repositorio</a>
+          </div>
+        </article>
+        <article class="member">
+          <div class="who"><span class="ini">JQ</span><h3>Jhoan Sebastián Quiza</h3></div>
+          <p>Implementación y ajuste de prototipos, pruebas de funcionamiento, firmware y co-diseño de la PCB.</p>
+          <div class="links">
+            <a class="primary" href="https://jhoan-1.github.io/portafolioSebastianQuiza/Gasshield.html" target="_blank" rel="noopener">Portafolio</a>
+            <a href="https://github.com/jhoan-1/portafolioSebastianQuiza" target="_blank" rel="noopener">Repositorio</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="sobre-mi" aria-labelledby="t-sobre">
     <div class="inner">
       <span class="tag"><span class="ref">R3</span> Sobre mí</span>
@@ -361,12 +663,14 @@ footer a:hover { color: var(--ink); }
           <h2 class="sec" id="t-sobre">Perfil</h2>
           <p>Estudiante de Ingeniería Electrónica en la Universidad Surcolombiana, con enfoque en electrónica y mecatrónica. Mi trabajo integra el diseño de circuitos impresos, la programación de microcontroladores y el prototipado 3D para desarrollar soluciones de automatización e instrumentación.</p>
           <p>Bajo la marca <strong>Nostec</strong> desarrollo proyectos desde el concepto hasta el equipo funcional, como la tarjeta de control de NST-FRC32, una recicladora de PET en filamento, y Digiflex, un dispositivo de rehabilitación con monitoreo por Bluetooth.</p>
+          <p>En la universidad hice parte del equipo de <strong>GasShield 5LP</strong>, un shield de monitoreo de CO para PSoC 5LP: fabriqué la primera versión en fresadora CNC y participamos en su rediseño para ensamblaje SMD en JLCPCB.</p>
         </div>
         <div class="skills" aria-label="Habilidades">
           <div class="skill"><h3>Microcontroladores</h3><ul><li>ESP32 · ESP32-S3</li><li>PSoC 5LP</li><li>Arduino</li><li>PlatformIO</li><li>C / C++</li><li>Bluetooth BLE</li></ul></div>
-          <div class="skill"><h3>Diseño de placas</h3><ul><li>EasyEDA</li><li>Esquemáticos</li><li>Gerber · BOM · CPL</li><li>Protección ESD y TVS</li><li>Ensamblaje SMT</li></ul></div>
+          <div class="skill"><h3>Diseño de placas</h3><ul><li>EasyEDA</li><li>Esquemáticos</li><li>Gerber · BOM · CPL</li><li>Protección ESD y TVS</li><li>Ensamblaje SMT</li><li>DFM · BOM Basic JLCPCB</li></ul></div>
           <div class="skill"><h3>Prototipado 3D</h3><ul><li>Impresión 3D</li><li>Carcasas a medida</li><li>Piezas mecánicas</li><li>Ensamble del equipo</li></ul></div>
-          <div class="skill"><h3>Automatización y sensores</h3><ul><li>Control PID</li><li>Motores paso a paso</li><li>MOSFET · DC-DC</li><li>Celdas de carga</li><li>Efecto Hall</li><li>Ultrasonido</li></ul></div>
+          <div class="skill"><h3>Fabricación de PCB</h3><ul><li>Fresado CNC</li><li>FlatCAM</li><li>Mach3</li><li>Soldadura THT</li></ul></div>
+          <div class="skill"><h3>Automatización y sensores</h3><ul><li>Control PID</li><li>Motores paso a paso</li><li>MOSFET · DC-DC</li><li>Celdas de carga</li><li>Efecto Hall</li><li>Ultrasonido</li><li>Sensores de gas MQ</li></ul></div>
         </div>
       </div>
     </div>
@@ -526,6 +830,22 @@ const usadas = CATEGORIAS.filter((c) => PROYECTOS.some((p) => (p.categorias || [
 });
 $("q").addEventListener("input", pintar);
 pintar();
+
+// Pestanas de versiones del GasShield
+(function versiones() {
+  const tabs = document.querySelectorAll('.vtabs [role="tab"]');
+  function abrir(t) {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => abrir(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; abrir(n); n.focus();
+    });
+  });
+  abrir(tabs[0]);
+})();
 
 // Correo de contacto: se arma aqui para que los programas de spam no lo lean del codigo
 (function correo() {
