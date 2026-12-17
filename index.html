@@ -3,778 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>Nostec</title>
-<meta name="description" content="Hugo Andrés Llanos Benítez · Nostec. Desarrollo de hardware, sistemas embebidos y automatización.">
-<link rel="icon" href="https://avatars.githubusercontent.com/u/182430294?v=4&amp;s=64">
-<link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/182430294?v=4&amp;s=180">
+<title>Hugo Andrés Llanos Benítez · Nostec · Proyectos de hardware</title>
+<meta name="description" content="Portafolio de Hugo Andrés Llanos Benítez (Nostec): placas de potencia y de control, firmware para microcontroladores y prototipos, cada uno documentado con su diseño, pruebas y archivos.">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nostec · Hugo Andrés Llanos Benítez">
-<meta property="og:description" content="Desarrollo de hardware, sistemas embebidos y automatización.">
+<meta property="og:title" content="Hugo Andrés Llanos Benítez · Nostec">
+<meta property="og:description" content="Proyectos de hardware, sistemas embebidos y automatización, documentados de principio a fin.">
+<meta property="og:image" content="https://nostec-dev.github.io/maker-projects/img/compartir.jpg?v=6">
 <meta property="og:url" content="https://nostec-dev.github.io/maker-projects/">
-<meta property="og:image" content="https://nostec-dev.github.io/maker-projects/img/compartir.jpg?v=5">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Nostec">
-<meta property="og:site_name" content="Nostec">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-/* Portafolio oscuro tipo plano de placa: secciones marcadas con designadores (U1, J2, R3...), acento azul de mascara y dorado de pads */
-:root {
-  --bg: #07090C;
-  --surface: #0D1117;
-  --surface-2: #121821;
-  --line: #1C232D;
-  --line-strong: #2A3441;
-  --ink: #E6EAF0;
-  --muted: #8A94A3;
-  --faint: #5A6472;
-  --accent: #5EA8E8;
-  --accent-ink: #06121F;
-  --pad: #D4A84B;
-  --pad-ink: #1A1305;
-  --good: #46C08A;
-  --warn: #D9A441;
-  --font-sans: "IBM Plex Sans", "Segoe UI", Roboto, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-html, body { margin: 0; }
-body {
-  background: var(--bg); color: var(--ink);
-  font: 15px/1.6 var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.inner { max-width: 1080px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
-
-/* Barra superior */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-.nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.nav .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px/1 var(--font-sans); letter-spacing: 0.02em; }
-.brand img { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2); object-fit: cover; }
-.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.nav ul a { display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 14px; color: var(--muted); }
-.nav ul a:hover { color: var(--ink); background: var(--surface); }
-@media (max-width: 640px) { .nav ul li:not(:last-child) { display: none; } }
-
-/* Etiquetas de seccion con designador */
-.tag { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.ref {
-  font: 500 11px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--pad-ink); background: var(--pad);
-  padding: 4px 6px; border-radius: 3px;
-}
-h2.sec { margin: 10px 0 0; font: 600 clamp(26px, 4vw, 34px)/1.15 var(--font-sans); letter-spacing: -0.02em; text-wrap: balance; }
-.sec-lead { margin: 8px 0 0; color: var(--muted); max-width: 62ch; }
-section { border-bottom: 1px solid var(--line); }
-section > .inner { padding-block: 64px; }
-
-/* Portada */
-/* Rejilla de puntos que se desliza en diagonal: avanza una celda (22 px) por ciclo, asi el bucle no se nota */
-.hero { position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: -22px 0 0 -22px; pointer-events: none;
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  animation: deriva 5s linear infinite;
-  will-change: transform;
-}
-@keyframes deriva { to { transform: translate(22px, 22px); } }
-/* Con "reducir movimiento" activo en el sistema, la rejilla sigue moviendose pero mas lento */
-@media (prefers-reduced-motion: reduce) { .hero::before { animation-duration: 12s; } }
-.hero .inner { position: relative; padding-block: 80px 64px; display: grid; gap: 18px; }
-.hero h1 { margin: 0; font: 600 clamp(36px, 7vw, 64px)/1.05 var(--font-sans); text-wrap: balance; letter-spacing: -0.035em; }
-.hero h1 span { display: block; color: var(--muted); font-weight: 400; font-size: 0.5em; letter-spacing: -0.02em; margin-top: 10px; }
-.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-.open {
-  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  font: 500 12.5px/1 var(--font-mono); color: var(--good);
-  padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); border-radius: 999px;
-  background: color-mix(in srgb, var(--good) 10%, transparent);
-}
-.open i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 25%, transparent); }
-.hero p { margin: 0; max-width: 58ch; font-size: 17px; color: var(--muted); }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  font: 500 14px/1 var(--font-sans); padding: 12px 16px; border-radius: 6px;
-  border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface);
-}
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.primary:hover { filter: brightness(1.08); }
-.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-.chip { font: 12px/1 var(--font-mono); padding: 7px 9px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-
-/* Proyecto en proceso */
-.feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; margin-top: 36px; align-items: start; }
-@media (max-width: 880px) { .feature { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-.board {
-  position: relative; margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 40%, #13202F 0%, var(--surface) 70%);
-  padding: 22px;
-}
-.board .stage { position: relative; }
-.board img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 4px; }
-.pin {
-  position: absolute; transform: translate(-50%, -50%);
-  width: 24px; height: 24px; border-radius: 50%;
-  display: grid; place-items: center;
-  font: 600 11px/1 var(--font-mono); color: var(--pad-ink); background: var(--pad);
-  box-shadow: 0 0 0 3px rgba(7, 9, 12, 0.75), 0 0 0 5px rgba(212, 168, 75, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.pin.on { transform: translate(-50%, -50%) scale(1.25); box-shadow: 0 0 0 3px rgba(7, 9, 12, 0.75), 0 0 0 8px rgba(212, 168, 75, 0.45); }
-.board figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; font: 12px/1.4 var(--font-mono); color: var(--faint); }
-.parts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; }
-@media (max-width: 480px) { .parts { grid-template-columns: minmax(0, 1fr); } }
-.parts li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 7px 4px; border-radius: 6px; cursor: default; }
-.parts li:hover, .parts li.on { background: var(--surface-2); }
-.parts b { font: 600 11px/1 var(--font-mono); color: var(--pad); text-align: right; }
-.parts span { font-size: 14px; }
-.parts small { display: block; color: var(--faint); font: 12px/1.4 var(--font-mono); }
-
-.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
-.case h3 { margin: 0; font: 600 26px/1.2 var(--font-sans); letter-spacing: -0.02em; }
-.case .kicker { font: 12px/1.4 var(--font-mono); color: var(--faint); margin-top: 4px; }
-.case h4 { margin: 0 0 6px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-.case p { margin: 0; color: var(--muted); }
-.case ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 5px; }
-.case ul strong { color: var(--ink); font-weight: 500; }
-.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-@media (max-width: 480px) { .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.spec { padding: 12px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); margin: 0 -1px -1px 0; }
-.spec b { display: block; font: 600 18px/1.2 var(--font-sans); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.spec span { font: 11.5px/1.3 var(--font-mono); color: var(--faint); }
-.progress { display: grid; gap: 8px; }
-.step { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
-.step i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--faint); }
-.step[data-s="done"] i { background: var(--good); border-color: var(--good); }
-.step[data-s="doing"] i { border-color: var(--warn); background: radial-gradient(var(--warn) 40%, transparent 45%); }
-.step em { font: normal 12px/1 var(--font-mono); color: var(--faint); }
-.version .feature { margin-top: 0; }
-.version > .sec-lead { margin: 0; }
-
-/* Proyectos */
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
-.filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.filters button {
-  font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; padding: 10px 14px; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted);
-}
-.filters button:hover { color: var(--ink); }
-.filters button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); border-color: var(--accent); }
-.search { display: flex; align-items: center; gap: 12px; flex: 0 1 380px; justify-content: flex-end; }
-input[type="search"] {
-  flex: 0 1 290px; min-width: 0; width: 100%;
-  font: 14px var(--font-sans); padding: 9px 12px; border-radius: 6px;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-}
-input[type="search"]::placeholder { color: var(--faint); }
-@media (max-width: 520px) { .search { flex-basis: 100%; } input[type="search"] { flex-grow: 1; } }
-.count { font: 12px var(--font-mono); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; margin-top: 20px; }
-.card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
-  padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0; transition: border-color 0.15s ease;
-}
-.card:hover { border-color: var(--line-strong); }
-.shot { display: block; margin: -20px -20px 0; aspect-ratio: 4 / 3; max-width: calc(100% + 40px); background: var(--surface-2); border-bottom: 1px solid var(--line); overflow: hidden; }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-.card:hover .shot img { transform: scale(1.03); }
-.card-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 500 12px/1.4 var(--font-mono); }
-.code { color: var(--pad); letter-spacing: 0.06em; }
-.cat { color: var(--muted); letter-spacing: 0.04em; }
-.card h3 { margin: 0; font: 600 20px/1.25 var(--font-sans); letter-spacing: -0.01em; text-wrap: balance; }
-.meta { font: 12px/1.4 var(--font-mono); color: var(--faint); margin-top: -8px; }
-.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags span { font: 12px/1 var(--font-mono); padding: 6px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink); background: var(--surface-2); }
-.links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
-.links a { font: 500 13.5px/1 var(--font-sans); padding: 10px 14px; border-radius: 6px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink); }
-.links a:hover { border-color: var(--accent); }
-.links a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.empty { color: var(--faint); font: 13px var(--font-mono); padding: 24px 0; }
-
-/* GasShield 5LP: dos versiones */
-.vtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
-.vtabs button {
-  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
-  font: 500 13px/1 var(--font-sans); padding: 11px 14px; border-radius: 6px;
-  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-}
-.vtabs button b { font: 600 11px/1 var(--font-mono); color: var(--pad-ink); background: var(--pad); padding: 4px 6px; border-radius: 3px; }
-.vtabs button:hover { color: var(--ink); }
-.vtabs button[aria-selected="true"] { background: var(--surface-2); color: var(--ink); border-color: var(--accent); }
-.version { margin-top: 24px; display: grid; gap: 32px; }
-.version[hidden] { display: none; }
-.vhead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-@media (max-width: 880px) { .vhead { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-.state { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--font-mono); padding: 7px 10px; border-radius: 999px; width: fit-content; }
-.state i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.state.ok { color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); background: color-mix(in srgb, var(--good) 10%, transparent); }
-.state.quote { color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.hero-shot { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.hero-shot img { display: block; width: 100%; height: auto; }
-.hero-shot figcaption, .gal figcaption { font: 12px/1.4 var(--font-mono); color: var(--faint); padding: 10px 12px; border-top: 1px solid var(--line); }
-.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
-.gal figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); display: grid; grid-template-rows: auto 1fr; }
-.gal a { display: block; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
-.gal img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-.gal .fit img { object-fit: contain; background: #fff; }
-.gal a:hover img { transform: scale(1.03); }
-.wide { grid-column: 1 / -1; }
-.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
-table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
-.tbl th, .tbl td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.tbl thead th { font: 500 11.5px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); background: var(--surface); }
-.tbl tbody tr:last-child td { border-bottom: 0; }
-.tbl td { color: var(--muted); font-variant-numeric: tabular-nums; }
-.tbl td:first-child { color: var(--ink); }
-.tbl td.hi { color: var(--good); font-weight: 500; }
-.tbl td.best { color: var(--pad); font-weight: 600; }
-.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-@media (max-width: 760px) { .cols2 { grid-template-columns: minmax(0, 1fr); } }
-.note { font: 12px/1.5 var(--font-mono); color: var(--faint); margin: 0; }
-
-/* Equipo */
-.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 14px; margin-top: 28px; }
-.member { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 18px; display: grid; gap: 10px; align-content: start; }
-.member.me { border-color: color-mix(in srgb, var(--pad) 45%, var(--line)); }
-.member .who { display: flex; align-items: center; gap: 10px; }
-.member .ini { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--pad-ink); background: var(--pad); flex: none; }
-.member h3 { margin: 0; font: 600 15.5px/1.25 var(--font-sans); }
-.member p { margin: 0; color: var(--muted); font-size: 14px; }
-.member .links { padding-top: 12px; }
-.member .links a { font-size: 13px; padding: 9px 12px; }
-
-/* Sobre mi y habilidades */
-.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; margin-top: 28px; }
-@media (max-width: 880px) { .about { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-.about-text { display: grid; gap: 14px; align-content: start; }
-.about-text p { margin: 0; color: var(--muted); max-width: 60ch; }
-.about-text p strong { color: var(--ink); font-weight: 500; }
-.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 520px) { .skills { grid-template-columns: minmax(0, 1fr); } }
-.skill { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 16px; display: grid; gap: 10px; align-content: start; }
-.skill h3 { margin: 0; font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.skill ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.skill li { font: 12px/1 var(--font-mono); padding: 6px 8px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface-2); }
-
-/* Contacto */
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-top: 8px; }
-@media (max-width: 640px) { .contact { grid-template-columns: minmax(0, 1fr); } }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
-.mail { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-bottom: 4px; }
-@media (max-width: 640px) { .contact-links, .mail { justify-content: flex-start; } }
-.mail-label { font: 500 11.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
-.mail-addr { font: 500 15px/1.4 var(--font-mono); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-.mail-addr:hover { color: var(--accent); }
-
-footer .inner { padding-block: 24px max(32px, env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font: 12px var(--font-mono); color: var(--faint); }
-.foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-footer a { color: var(--muted); text-decoration: none; }
-footer a:hover { color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .card, .shot img, .pin { transition: none; } }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/nostec.css">
+<script src="assets/nostec.js" defer></script>
 </head>
-<body>
+<body data-pagina="inicio">
+<a class="skip" href="#propios">Saltar a los proyectos</a>
 
 <nav class="nav" aria-label="Principal">
   <div class="inner">
-    <a class="brand" href="#inicio"><img src="https://avatars.githubusercontent.com/u/182430294?v=4&amp;s=96" alt="" width="30" height="30">Nostec</a>
-    <ul>
-      <li><a href="#destacado">En proceso</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#gasshield">GasShield</a></li>
-      <li><a href="#equipo">Equipo</a></li>
+    <a class="brand" href="./"><img src="img/icono.png" alt="" width="28" height="28">Nostec</a>
+    <ul class="nav-links">
+      <li><a href="#propios">Proyectos</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="inicio">
+<header class="intro">
   <div class="inner">
-    <span class="tag"><span class="ref">J1</span> Nostec · Colombia</span>
-    <h1>Hugo Andrés Llanos Benítez<span>Desarrollo de hardware, sistemas embebidos y automatización</span></h1>
-    <p>Diseño y desarrollo de equipos electrónicos de principio a fin: arquitectura del circuito, diseño de PCB, firmware para microcontroladores y prototipado mecánico en impresión 3D.</p>
+    <div class="kick">Nostec · Hardware y sistemas embebidos · Colombia</div>
+    <h1>Hugo Andrés Llanos Benítez</h1>
+    <p class="lead">Diseño equipos electrónicos de principio a fin: el circuito, la PCB, el firmware y las piezas impresas en 3D. Aquí documento cada proyecto con sus decisiones de diseño, sus pruebas y lo que tuve que corregir.</p>
     <div class="cta">
-      <a class="btn primary" href="#destacado">Ver proyectos en proceso</a>
-      <a class="btn" href="#proyectos">Todos los proyectos</a>
-    </div>
-    <div class="tools" aria-label="Herramientas">
-      <span class="chip">ESP32 / ESP32-S3</span><span class="chip">PSoC 5LP</span><span class="chip">Arduino · PlatformIO</span><span class="chip">EasyEDA</span><span class="chip">Fresado CNC</span><span class="chip">Impresión 3D</span><span class="chip">Control PID</span><span class="chip">Bluetooth BLE</span>
+      <a class="btn primary" href="#propios">Ver proyectos</a>
+      <a class="btn" href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/nostec/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </header>
 
 <main>
-  <section id="destacado" aria-labelledby="t-destacado">
+  <!-- =====================================================================
+       LISTAS DE PROYECTOS
+       Para agregar un proyecto copia un bloque <li class="entry"> ... </li>
+       dentro de la seccion que corresponda (el mas reciente va primero).
+       La guia completa esta en _plantilla/README.md
+       ===================================================================== -->
+
+  <section class="list-sec" id="propios" aria-labelledby="t-propios">
     <div class="inner">
-      <span class="tag"><span class="ref">U1</span> Proyectos en proceso</span>
-      <h2 class="sec" id="t-destacado">Hardware propio en desarrollo</h2>
-      <p class="sec-lead">Dos placas que estoy diseñando ahora. Elige una para ver el detalle.</p>
-
-      <div class="vtabs" role="tablist" aria-label="Proyectos en proceso">
-        <button type="button" role="tab" id="tab-frc32" aria-controls="frc32" aria-selected="true"><b>01</b>NST-FRC32 · Recicladora PET</button>
-        <button type="button" role="tab" id="tab-placa-cnc" aria-controls="placa-cnc" aria-selected="false"><b>02</b>Gestión de Placa CNC</button>
+      <div class="list-head">
+        <div class="kick"><b>01</b> Proyectos propios</div>
+        <h2 id="t-propios">Hardware Nostec</h2>
+        <p>Placas que diseño y desarrollo bajo mi marca, con sus archivos de diseño publicados en GitHub.</p>
       </div>
-
-      <!-- ===================== NST-FRC32 ===================== -->
-      <div class="version" id="frc32" role="tabpanel" aria-labelledby="tab-frc32">
-        <p class="sec-lead">Sistema de código abierto que transforma botellas PET en filamento para impresión 3D. Responsable del diseño de la tarjeta de control principal.</p>
-
-        <div class="feature">
-          <figure class="board">
-            <div class="stage" id="stage">
-              <img src="img/nst-frc32-placa.png" alt="Render 3D de la placa principal NST-FRC32 con el módulo ESP32-S3, dos zócalos para drivers de motor, MOSFETs, borneras y conector USB-C" width="687" height="669">
-            </div>
-            <figcaption><span>Placa principal · V1.0 · render 3D</span><span>Toca un número</span></figcaption>
-            <ol class="parts" id="parts"></ol>
-          </figure>
-
-          <div class="case">
-            <div>
-              <h3>Placa principal NST-FRC32</h3>
-              <div class="kicker">Hardware open source · Diseñado por Hugo Andrés Llanos Benítez · Nostec</div>
-            </div>
-
-            <div class="specs">
-              <div class="spec"><b>ESP32-S3</b><span>16 MB flash · 8 MB PSRAM</span></div>
-              <div class="spec"><b>12 / 24 V</b><span>Entrada DC</span></div>
-              <div class="spec"><b>2 motores</b><span>Drivers A4988</span></div>
-              <div class="spec"><b>2 salidas</b><span>MOSFET de potencia</span></div>
-              <div class="spec"><b>73</b><span>Componentes</span></div>
-              <div class="spec"><b>≈ 13 USD</b><span>En componentes (BOM)</span></div>
-            </div>
-
-            <div>
-              <h4>Desafío técnico</h4>
-              <p>Integrar en una sola tarjeta el control de temperatura del bloque calefactor, dos motores paso a paso (tracción y bobinado) y la medición del filamento con un sensor de efecto Hall, operando de forma segura con alimentación de 12 o 24 V.</p>
-            </div>
-
-            <div>
-              <h4>Decisiones de diseño</h4>
-              <ul>
-                <li><strong>Protección de entrada:</strong> diodo TVS SMCJ28A contra picos de voltaje y protección ESD en el USB-C y en las entradas.</li>
-                <li><strong>Dos etapas de alimentación:</strong> fuente conmutada a 5 V (SXL1509) y regulador a 3,3 V (AMS1117) para el ESP32.</li>
-                <li><strong>Potencia:</strong> MOSFETs AOD4184A para el calentador y el ventilador, con control PID de temperatura por termistor.</li>
-                <li><strong>Motores:</strong> zócalos para dos drivers A4988 con selección de micropasos por interruptores.</li>
-                <li><strong>Lista para fabricar:</strong> Gerber, BOM y archivo de posiciones para ensamblaje SMT en JLCPCB.</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4>Avance</h4>
-              <div class="progress">
-                <div class="step" data-s="done"><i></i><span>Hardware: placa principal</span><em>V1.0 lista</em></div>
-                <div class="step" data-s="doing"><i></i><span>Firmware: PID, motores y sensores</span><em>En desarrollo</em></div>
-                <div class="step" data-s="next"><i></i><span>Diseño mecánico: piezas 3D</span><em>Pendiente</em></div>
-              </div>
-            </div>
-
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/Nostec-Dev/NST-FRC32" target="_blank" rel="noopener">Ver repositorio</a>
-              <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/hardware/NST-FRC32_Mainboard_Schematic.pdf" target="_blank" rel="noopener">Esquemático (PDF)</a>
-              <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/tree/main/hardware" target="_blank" rel="noopener">Archivos de fabricación</a>
-            </div>
+      <ul class="entries">
+        <li class="entry">
+          <a class="thumb" href="nst-cpb48/" tabindex="-1" aria-hidden="true"><img src="nst-cpb48/img/miniatura.jpg" alt="" width="800" height="500" loading="lazy"></a>
+          <div class="entry-body">
+            <div class="entry-top"><span class="status" data-s="diseno">Diseño terminado · por fabricar</span><span>dic 2026</span><span>8 min de lectura</span></div>
+            <h3><a href="nst-cpb48/">NST-CPB48<small>Placa de potencia de 48 V para CNC</small></a></h3>
+            <p>Placa de 4 capas para mi CNC Genmitsu: baja los 48 V de la fuente original a 24 V para una MKS DLC32 y enciende el husillo de 48 V con su señal PWM.</p>
+            <ul class="tags"><li>LM5116</li><li>PCB de 4 capas</li><li>EasyEDA</li><li>FluidNC</li></ul>
           </div>
-        </div>
+        </li>
+        <li class="entry">
+          <a class="thumb" href="nst-frc32/" tabindex="-1" aria-hidden="true"><img src="nst-frc32/img/miniatura.jpg" alt="" width="800" height="500" loading="lazy"></a>
+          <div class="entry-body">
+            <div class="entry-top"><span class="status" data-s="proceso">Placa fabricada · firmware en desarrollo</span><span>jul 2026</span><span>6 min de lectura</span></div>
+            <h3><a href="nst-frc32/">NST-FRC32<small>Placa de control para una recicladora de PET</small></a></h3>
+            <p>Máquina de código abierto que convierte botellas PET en filamento para impresión 3D. La placa controla el calefactor con PID, dos motores paso a paso y el sensor del filamento, con un ESP32-S3.</p>
+            <ul class="tags"><li>ESP32-S3</li><li>A4988</li><li>Control PID</li><li>EasyEDA</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="list-sec" id="encargos" aria-labelledby="t-encargos">
+    <div class="inner">
+      <div class="list-head">
+        <div class="kick"><b>02</b> Desarrollos por encargo</div>
+        <h2 id="t-encargos">Equipos a la medida</h2>
+        <p>Proyectos hechos para un cliente, con su hardware, firmware e interfaz. No se nombra al cliente.</p>
       </div>
-
-      <!-- ===================== GESTION DE PLACA CNC ===================== -->
-      <div class="version" id="placa-cnc" role="tabpanel" aria-labelledby="tab-placa-cnc" hidden>
-        <p class="sec-lead">Placa de 4 capas para mi CNC Genmitsu 3020-PRO MAX, a la que le cambié la placa de fábrica por una MKS DLC32 con FluidNC. Con ella sigo usando la fuente original de 48 V: genera 24 V para la DLC32 y enciende el husillo de 48 V con la señal PWM de la DLC32.</p>
-
-        <div class="feature">
-          <figure class="board">
-            <div class="stage" id="stage-cnc">
-              <img src="03-gestion-placa-cnc/img/vista-superior.png" alt="Vista superior de la placa de 4 capas con las borneras de 48 V, 24 V, PWM y husillo, el controlador LM5116, los inductores, los MOSFETs y los puntos de prueba" width="1200" height="1200" loading="lazy">
-            </div>
-            <figcaption><span>Vista superior · rev 2.7 · render del diseño</span><span>Toca un número</span></figcaption>
-            <ol class="parts" id="parts-cnc"></ol>
-          </figure>
-
-          <div class="case">
-            <div>
-              <span class="state quote"><i></i>Diseño terminado · por fabricar</span>
-              <h3 style="margin-top:12px">Gestión de Placa CNC</h3>
-              <div class="kicker">Proyecto propio · Diseñado por Hugo Andrés Llanos Benítez · Nostec · EasyEDA</div>
-            </div>
-
-            <div class="specs">
-              <div class="spec"><b>48 → 24 V</b><span>Fuente para la DLC32</span></div>
-              <div class="spec"><b>4 capas</b><span>70 × 70 mm</span></div>
-              <div class="spec"><b>LM5116</b><span>Buck síncrono · 212 kHz</span></div>
-              <div class="spec"><b>≈ 3–4 A</b><span>Límite de corriente a 24 V</span></div>
-              <div class="spec"><b>IRFB4110</b><span>Husillo de 48 V por PWM</span></div>
-              <div class="spec"><b>53</b><span>Componentes</span></div>
-            </div>
-
-            <div>
-              <h4>Desafío técnico</h4>
-              <p>La MKS DLC32 funciona con 12 a 24 V, pero la fuente de la CNC y el husillo son de 48 V. La placa tenía que bajar de 48 a 24 V con una fuente conmutada y, en la misma tarjeta, conmutar la corriente del husillo con la señal PWM de la DLC32, con protección contra picos y contra conexiones al revés.</p>
-            </div>
-
-            <div>
-              <h4>Decisiones de diseño</h4>
-              <ul>
-                <li><strong>Protección de entrada:</strong> fusible ATO de 10 A, TVS SMCJ51A y P-MOSFET SQM100P10 contra polaridad inversa.</li>
-                <li><strong>Fuente de 24 V:</strong> buck síncrono LM5116 con MOSFETs CSD19534Q5A de 100 V, arranque suave de 12 ms, apagado por bajo voltaje (≈ 34 V) y sensado de corriente con 15 mΩ.</li>
-                <li><strong>Husillo:</strong> MOSFET IRFB4110 con driver TLP250H; la salida SPINDLE de la DLC32 entra por su optoacoplador. Diodo MBR20100CT de rueda libre.</li>
-                <li><strong>4 capas:</strong> plano interno de GND, capa interna para el camino de 48 V y zonas libres para disipadores.</li>
-                <li><strong>Para depurar:</strong> 12 puntos de prueba para el multímetro y LEDs de 48 V, 24 V y husillo.</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4>Avance</h4>
-              <div class="progress">
-                <div class="step" data-s="done"><i></i><span>Esquemático y cálculos</span><em>Rev 2.2</em></div>
-                <div class="step" data-s="done"><i></i><span>PCB de 4 capas revisada</span><em>Rev 2.7</em></div>
-                <div class="step" data-s="doing"><i></i><span>Fabricación y ensamblaje en JLCPCB</span><em>Cotizada</em></div>
-                <div class="step" data-s="next"><i></i><span>Pruebas en la CNC</span><em>Pendiente</em></div>
-              </div>
-            </div>
-
-            <div class="cta">
-              <a class="btn primary" href="https://github.com/Nostec-Dev/maker-projects/tree/main/03-gestion-placa-cnc" target="_blank" rel="noopener">Ver archivos</a>
-              <a class="btn" href="03-gestion-placa-cnc/img/esquematico.png" target="_blank" rel="noopener">Esquemático</a>
-              <a class="btn" href="https://github.com/Nostec-Dev/maker-projects/blob/main/03-gestion-placa-cnc/hardware/BOM_LCSC_Gestion-de-Placa_rev2.7.csv" target="_blank" rel="noopener">Lista de materiales</a>
-            </div>
+      <ul class="entries">
+        <li class="entry">
+          <a class="thumb" href="01-ejercitador-fuerza/documentacion/" tabindex="-1" aria-hidden="true"><img src="01-ejercitador-fuerza/img/miniatura.jpg" alt="" width="800" height="500" loading="lazy"></a>
+          <div class="entry-body">
+            <div class="entry-top"><span class="status" data-s="hecho">Terminado</span><span>nov 2026</span><span>5 min de lectura</span></div>
+            <h3><a href="01-ejercitador-fuerza/documentacion/">Digiflex<small>Ejercitador de agarre con Bluetooth</small></a></h3>
+            <p>Dispositivo de rehabilitación que mide la fuerza de agarre con una celda de carga de 20 kg, guía cada repetición en pantalla y en el celular, y genera un informe PDF de la sesión.</p>
+            <ul class="tags"><li>ESP32</li><li>HX711</li><li>Bluetooth BLE</li><li>Web Bluetooth</li></ul>
           </div>
-        </div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="gal" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr))">
-          <figure class="fit"><a href="03-gestion-placa-cnc/img/capas.jpg" target="_blank" rel="noopener"><img src="03-gestion-placa-cnc/img/capas.jpg" alt="Las cuatro capas de cobre: superior, plano de GND, capa interna de 48 V e inferior" loading="lazy" style="background:#14161a"></a><figcaption>Las 4 capas de cobre</figcaption></figure>
-          <figure class="fit"><a href="03-gestion-placa-cnc/img/capa-superior.jpg" target="_blank" rel="noopener"><img src="03-gestion-placa-cnc/img/capa-superior.jpg" alt="Capa superior con pistas, pads, serigrafía y puntos de prueba" loading="lazy" style="background:#0d2238"></a><figcaption>Capa superior y serigrafía</figcaption></figure>
-          <figure class="fit"><a href="03-gestion-placa-cnc/img/esquematico.png" target="_blank" rel="noopener"><img src="03-gestion-placa-cnc/img/esquematico.png" alt="Esquemático con la entrada de 48 V, el buck a 24 V, el controlador LM5116 y el driver del husillo" loading="lazy"></a><figcaption>Esquemático rev 2.2</figcaption></figure>
-        </div>
+  <section class="list-sec" id="universidad" aria-labelledby="t-universidad">
+    <div class="inner">
+      <div class="list-head">
+        <div class="kick"><b>03</b> Proyectos universitarios</div>
+        <h2 id="t-universidad">Universidad Surcolombiana</h2>
+        <p>Proyectos de curso hechos en equipo. En cada uno explico qué parte hice yo.</p>
+      </div>
+      <ul class="entries">
+        <li class="entry">
+          <a class="thumb" href="02-gasshield-5lp/" tabindex="-1" aria-hidden="true"><img src="02-gasshield-5lp/img/miniatura.jpg" alt="" width="800" height="500" loading="lazy"></a>
+          <div class="entry-body">
+            <div class="entry-top"><span class="status" data-s="hecho">V1 fabricada · V2 cotizada</span><span>2026</span><span>5 min de lectura</span></div>
+            <h3><a href="02-gasshield-5lp/">GasShield 5LP<small>Monitor de monóxido de carbono para PSoC 5LP</small></a></h3>
+            <p>Shield con sensor MQ-7 y semáforo de LEDs. Fabriqué la V1 en fresadora CNC; la V2 se rediseñó para ensamblaje SMD y su cotización bajó de USD 29,98 a USD 15,65.</p>
+            <ul class="tags"><li>PSoC 5LP</li><li>MQ-7</li><li>Fresado CNC</li><li>Electrónica Analógica III</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="inner">
+      <div>
+        <div class="kick"><b>04</b> Sobre mí</div>
+        <h2 id="t-sobre">Perfil</h2>
+        <p>Estudiante de Ingeniería Electrónica en la Universidad Surcolombiana, con enfoque en electrónica y mecatrónica. Mi trabajo une el diseño de circuitos impresos, la programación de microcontroladores y el prototipado 3D para hacer equipos de automatización e instrumentación.</p>
+        <p>Bajo la marca <strong>Nostec</strong> desarrollo proyectos desde el concepto hasta el equipo funcional: la NST-CPB48, una placa de potencia de 4 capas para mi CNC; la NST-FRC32, la tarjeta de control de una recicladora de PET en filamento; y Digiflex, un dispositivo de rehabilitación con monitoreo por Bluetooth.</p>
+        <p>En la universidad hice parte del equipo de <strong>GasShield 5LP</strong>: fabriqué la primera versión en fresadora CNC y participé en su rediseño para ensamblaje SMD.</p>
+      </div>
+      <div class="skills" aria-label="Habilidades">
+        <div class="skill"><h3>Microcontroladores</h3><p>ESP32 y ESP32-S3, PSoC 5LP, Arduino, PlatformIO, C/C++, Bluetooth BLE</p></div>
+        <div class="skill"><h3>Diseño de placas</h3><p>EasyEDA, PCB de 4 capas, fuentes conmutadas, protección TVS y ESD, Gerber, BOM y CPL, DFM para JLCPCB</p></div>
+        <div class="skill"><h3>Fabricación</h3><p>Fresado de PCB en CNC, FlatCAM, Mach3, soldadura THT, ensamblaje SMT</p></div>
+        <div class="skill"><h3>Prototipado 3D</h3><p>Impresión 3D, carcasas a medida, piezas mecánicas y ensamble del equipo</p></div>
+        <div class="skill"><h3>Potencia y control</h3><p>Control PID, motores paso a paso, MOSFET y drivers, convertidores DC-DC</p></div>
+        <div class="skill"><h3>Sensores</h3><p>Celdas de carga, efecto Hall, termistores, ultrasonido, sensores de gas MQ</p></div>
       </div>
     </div>
   </section>
 
-  <section id="proyectos" aria-labelledby="t-proyectos">
+  <section class="contact" id="contacto" aria-labelledby="t-contacto">
     <div class="inner">
-      <span class="tag"><span class="ref">J2</span> Maker Projects</span>
-      <h2 class="sec" id="t-proyectos">Desarrollos a medida</h2>
-      <p class="sec-lead">Proyectos desarrollados por encargo bajo la marca Nostec, documentados con su hardware, firmware e interfaz.</p>
-      <div class="toolbar">
-        <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
-        <div class="search">
-          <input type="search" id="q" placeholder="Buscar proyecto o tecnología" aria-label="Buscar proyecto o tecnología">
-          <span class="count" id="count"></span>
-        </div>
+      <div class="kick"><b>05</b> Contacto</div>
+      <h2 id="t-contacto">Hablemos</h2>
+      <p>Para consultas sobre proyectos, colaboraciones u oportunidades profesionales, escríbeme por correo o por LinkedIn.</p>
+      <div class="mail" id="mail" hidden>
+        <span class="mail-label">Correo</span>
+        <a class="mail-addr" id="mailAddr" href="#contacto"></a>
+        <button class="btn" type="button" id="btnCopy">Copiar correo</button>
       </div>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="empty" hidden>No hay proyectos con esa búsqueda.</div>
-    </div>
-  </section>
-
-  <section id="gasshield" aria-labelledby="t-gas">
-    <div class="inner">
-      <span class="tag"><span class="ref">U2</span> Proyecto académico · Universidad Surcolombiana · 2026</span>
-      <h2 class="sec" id="t-gas">GasShield 5LP: monitoreo de monóxido de carbono para PSoC 5LP</h2>
-      <p class="sec-lead">Tarjeta de expansión para el kit CY8CKIT-059 que mide CO con el sensor MQ-7 y avisa con un semáforo de LEDs. Nació por los hornos de calcinación de biomasa del Laboratorio de Aguas, donde no había ningún instrumento de monitoreo ambiental. El proyecto tuvo dos etapas: un prototipo funcional fabricado en CNC y un rediseño industrial para ensamblaje SMD.</p>
-
-      <div class="vtabs" role="tablist" aria-label="Versiones del GasShield">
-        <button type="button" role="tab" id="tab-v1" aria-controls="v1" aria-selected="true"><b>V1</b>Prototipo fabricado en CNC</button>
-        <button type="button" role="tab" id="tab-v2" aria-controls="v2" aria-selected="false"><b>V2</b>Diseño SMD y cotización</button>
-      </div>
-
-      <!-- ===================== VERSION 1 ===================== -->
-      <div class="version" id="v1" role="tabpanel" aria-labelledby="tab-v1">
-        <div class="vhead">
-          <figure class="hero-shot">
-            <a href="02-gasshield-5lp/img/v1-fresado-cnc.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-fresado-cnc.jpg" alt="Fresadora CNC aislando las pistas de la placa de cobre del shield de CO" width="1188" height="891" loading="lazy"></a>
-            <figcaption>Fresado de pistas por aislamiento en la CNC</figcaption>
-          </figure>
-
-          <div class="case">
-            <div>
-              <span class="state ok"><i></i>Fabricado y probado</span>
-              <h3 style="margin-top:12px">V1.0 · Producto mínimo viable</h3>
-              <div class="kicker">PCB monocapa · fabricada por mí en fresadora CNC · componentes THT</div>
-            </div>
-
-            <div class="specs">
-              <div class="spec"><b>80 × 50 mm</b><span>PCB monocapa</span></div>
-              <div class="spec"><b>MQ-7</b><span>Sensor de CO</span></div>
-              <div class="spec"><b>5 V / 1,4 V</b><span>Ciclo del calefactor</span></div>
-              <div class="spec"><b>60 s / 90 s</b><span>Purga / sensado</span></div>
-              <div class="spec"><b>+1,75 V</b><span>Excursión ante gas</span></div>
-              <div class="spec"><b>≈ 10 s</b><span>Hasta alerta roja</span></div>
-            </div>
-
-            <div>
-              <h4>Fabricación</h4>
-              <ul>
-                <li><strong>Diseño:</strong> esquemático y ruteo en EasyEDA, pistas de 0,8 mm pensadas para fresado.</li>
-                <li><strong>CAM:</strong> Gerber procesados en FlatCAM y fresado en Mach3 con broca en V de 0,1 mm a 30°.</li>
-                <li><strong>Perforado y ensamble:</strong> 45 agujeros de 0,75 mm, soldadura THT y adaptador mecánico para el sensor.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="cols2">
-          <div class="case">
-            <div>
-              <h4>Desafío técnico</h4>
-              <p>El MQ-7 necesita que su calefactor alterne entre 5 V durante 60 s (purga) y 1,4 V durante 90 s (sensado), todo desde una alimentación externa de 5 V y sin meter ruido en el ADC de la PSoC. La meta era una variación mínima de 0,5 V en la señal ante CO.</p>
-            </div>
-            <div>
-              <h4>Decisiones de diseño</h4>
-              <ul>
-                <li><strong>Sin LM317:</strong> se descartó porque necesita más de 7 V de entrada.</li>
-                <li><strong>Sin PWM directo:</strong> el ruido de conmutación contaminaba la lectura del ADC.</li>
-                <li><strong>BJT 2N2222A:</strong> con resistencia limitadora fija ≈ 1,43 V en la fase baja.</li>
-                <li><strong>Semáforo:</strong> verde &lt; 30 ppm, amarillo 30–87 ppm y rojo por encima, con umbrales ajustados a referencias de la OMS.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="case">
-            <div>
-              <h4>Especificación frente a medición en la PCB</h4>
-              <div class="tbl-wrap">
-                <table class="tbl">
-                  <thead><tr><th>Criterio</th><th>Especificación</th><th>Medido</th></tr></thead>
-                  <tbody>
-                    <tr><td>Consumo purga / sensado</td><td>≤ 200 mA</td><td class="hi">140,2 / 47,5 mA</td></tr>
-                    <tr><td>Calefactor fase alta</td><td>4,7 ± 0,3 V</td><td class="hi">4,59 V</td></tr>
-                    <tr><td>Calefactor fase baja</td><td>1,4 ± 0,1 V</td><td class="hi">1,39 V</td></tr>
-                    <tr><td>Temporización</td><td>60 s / 90 s</td><td class="hi">≈ 60 s / ≈ 90 s</td></tr>
-                    <tr><td>Excursión ante gas</td><td>≥ 0,5 V</td><td class="hi">+1,75 V</td></tr>
-                    <tr><td>Alerta visual</td><td>Paso a rojo</td><td class="hi">≈ 10 s</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <p class="note">En protoboard la línea base fue de 0,925 a 0,941 V en aire limpio. Los valores en ppm son estimaciones del firmware sin calibración certificada.</p>
-          </div>
-        </div>
-
-        <div class="case">
-          <div>
-            <h4>Problemas encontrados y cómo se resolvieron</h4>
-            <ul>
-              <li><strong>LED verde siempre encendido:</strong> el emisor del transistor quedó flotante; se conectó a GND.</li>
-              <li><strong>Lectura inicial de ≈ 99 ppm en aire limpio:</strong> faltaba el factor de normalización del fabricante (÷ 27,5).</li>
-              <li><strong>Umbrales poco sensibles (35 y 100 ppm):</strong> se bajaron a 30 y 87 ppm.</li>
-              <li><strong>Pérdida de sensibilidad tras barnizar la placa:</strong> los solventes de la laca afectaron la malla catalítica del sensor; se corrigió con curado térmico y se definió barnizar antes de montar el MQ-7.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="gal">
-          <figure><a href="02-gasshield-5lp/img/v1-placa-fresada.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-placa-fresada.jpg" alt="Placa de cobre recién fresada y perforada" loading="lazy"></a><figcaption>Placa fresada y perforada</figcaption></figure>
-          <figure><a href="02-gasshield-5lp/img/v1-ensamblada.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-ensamblada.jpg" alt="Shield ensamblado con el sensor MQ-7 y los LEDs del semáforo" loading="lazy"></a><figcaption>Prototipo ensamblado</figcaption></figure>
-          <figure><a href="02-gasshield-5lp/img/v1-mediciones.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-mediciones.jpg" alt="Medición de tensión y corriente del calefactor" loading="lazy"></a><figcaption>Mediciones del calefactor</figcaption></figure>
-          <figure><a href="02-gasshield-5lp/img/v1-prueba-humo.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-prueba-humo.jpg" alt="Secuencia de prueba con humo: verde, rojo y de vuelta a verde" loading="lazy"></a><figcaption>Prueba con humo: verde → rojo → verde</figcaption></figure>
-          <figure class="fit"><a href="02-gasshield-5lp/img/v1-esquematico.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-esquematico.jpg" alt="Esquemático del shield V1 en EasyEDA" loading="lazy"></a><figcaption>Esquemático (EasyEDA)</figcaption></figure>
-          <figure class="fit"><a href="02-gasshield-5lp/img/v1-layout.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-layout.jpg" alt="Ruteo monocapa de 80 por 50 milímetros" loading="lazy"></a><figcaption>Ruteo monocapa para CNC</figcaption></figure>
-          <figure class="fit"><a href="02-gasshield-5lp/img/v1-telemetria.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v1-telemetria.jpg" alt="Datos por puerto serie mostrando el cruce de umbrales" loading="lazy"></a><figcaption>Telemetría por puerto serie</figcaption></figure>
-        </div>
-
-        <div class="cta">
-          <a class="btn primary" href="02-gasshield-5lp/docs/v1-documentacion.pdf" target="_blank" rel="noopener">Documentación V1 (PDF)</a>
-          <a class="btn" href="02-gasshield-5lp/docs/v1-bitacora.pdf" target="_blank" rel="noopener">Bitácora V1 (PDF)</a>
-        </div>
-      </div>
-
-      <!-- ===================== VERSION 2 ===================== -->
-      <div class="version" id="v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
-        <div class="vhead">
-          <figure class="hero-shot">
-            <a href="02-gasshield-5lp/img/v2-versiones.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-versiones.jpg" alt="Comparación de la placa V1 fresada con los diseños V2.0 azul y V2.1 verde" width="1400" height="466" loading="lazy" style="background:#fff"></a>
-            <figcaption>De la V1 fresada a los diseños V2.0 (azul) y V2.1 (verde)</figcaption>
-          </figure>
-
-          <div class="case">
-            <div>
-              <span class="state quote"><i></i>Diseñado y cotizado · no fabricado</span>
-              <h3 style="margin-top:12px">V2 · Diseño para manufactura (DFM)</h3>
-              <div class="kicker">PCB doble capa FR-4 · ensamblaje SMT en JLCPCB · ERC y DRC sin errores</div>
-            </div>
-
-            <div class="specs">
-              <div class="spec"><b>2 capas</b><span>FR-4</span></div>
-              <div class="spec"><b>2 sensores</b><span>MQ-7 · MQ-9</span></div>
-              <div class="spec"><b>AO3400A</b><span>MOSFET canal N</span></div>
-              <div class="spec"><b>24</b><span>Mejoras trazadas</span></div>
-              <div class="spec"><b>USD 15,65</b><span>Lote V2.1</span></div>
-              <div class="spec"><b>−47,8 %</b><span>Frente a V2.0</span></div>
-            </div>
-
-            <div>
-              <h4>Objetivo</h4>
-              <p>Llevar el prototipo a una placa lista para ensamblaje SMT: fase alta del calefactor regulada en 5,0 ± 0,1 V, ERC y DRC sin errores y un costo de lote menor a USD 20 sin cupones.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="cols2">
-          <div class="case">
-            <div>
-              <h4>Qué cambia frente a la V1</h4>
-              <ul>
-                <li><strong>MOSFET AO3400A</strong> en lugar del 2N2222A: menor caída en la fase alta del calefactor.</li>
-                <li><strong>Segundo canal de sensado</strong> para tener dos sensores en la misma placa.</li>
-                <li><strong>Zumbador piezoeléctrico</strong> como alerta sonora además del semáforo.</li>
-                <li><strong>Bus I2C</strong> para conectar una pantalla LCD.</li>
-                <li><strong>Selector de modo</strong> por jumper: DEMO (1 s) y NORMAL (60/90 s).</li>
-                <li><strong>Fusible</strong> de protección en la entrada.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Cómo se bajó el costo (V2.0 → V2.1)</h4>
-              <p>En la cotización de la V2.0, los cargos por piezas Extended de JLCPCB eran el 41 % del total. En la V2.1 se reemplazaron las 18 referencias Extended por equivalentes del catálogo Basic:</p>
-              <ul style="margin-top:8px">
-                <li>Arreglo de tres resistores SMD en paralelo para la etapa de potencia en fase baja.</li>
-                <li>Divisor de tensión fijo calibrado.</li>
-                <li>Bornera de alimentación estándar.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="case">
-            <div>
-              <h4>Comparación de versiones</h4>
-              <div class="tbl-wrap">
-                <table class="tbl">
-                  <thead><tr><th>Criterio</th><th>V1.0 CNC</th><th>V2.0 Industrial</th><th>V2.1 Optimizada</th></tr></thead>
-                  <tbody>
-                    <tr><td>Tecnología</td><td>1 capa fresada</td><td>2 capas FR-4</td><td>2 capas FR-4</td></tr>
-                    <tr><td>Sensores</td><td>1</td><td>2</td><td>2</td></tr>
-                    <tr><td>Conmutación</td><td>BJT 2N2222A</td><td>MOSFET AO3400A</td><td>MOSFET AO3400A</td></tr>
-                    <tr><td>Piezas Extended</td><td>No aplica (THT)</td><td>18</td><td class="best">0</td></tr>
-                    <tr><td>Costo de lote</td><td>Fabricación local</td><td>USD 29,98</td><td class="best">USD 15,65</td></tr>
-                    <tr><td>Estado</td><td>Fabricada y probada</td><td>Cotizada</td><td>Cotizada</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <p class="note">Cotización en JLCPCB para 5 PCB, 2 de ellas con ensamblaje SMD, sin cupones. No incluye componentes THT ni envío.</p>
-          </div>
-        </div>
-
-        <div class="gal">
-          <figure class="fit wide"><a href="02-gasshield-5lp/img/v2-costos.jpg" target="_blank" rel="noopener" style="aspect-ratio:auto"><img src="02-gasshield-5lp/img/v2-costos.jpg" alt="Gráfico de barras del costo por concepto: V2.0 USD 29,98 y V2.1 USD 15,65 frente al límite de USD 20" loading="lazy"></a><figcaption>Desglose de la cotización en JLCPCB frente al límite de USD 20</figcaption></figure>
-          <figure class="fit"><a href="02-gasshield-5lp/img/v2-serigrafia.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-serigrafia.jpg" alt="Serigrafía de advertencia, guía del jumper MODE y rótulos de la placa" loading="lazy"></a><figcaption>Serigrafía y rótulos</figcaption></figure>
-          <figure class="fit"><a href="02-gasshield-5lp/img/v2-gerber.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-gerber.jpg" alt="Revisión de Gerber antes y después de corregir las pistas de los LEDs" loading="lazy"></a><figcaption>Revisión de Gerber (DFM)</figcaption></figure>
-          <figure class="fit"><a href="02-gasshield-5lp/img/v2-vin-mode.jpg" target="_blank" rel="noopener"><img src="02-gasshield-5lp/img/v2-vin-mode.jpg" alt="Corrección de las entradas VIN y MODE en la capa superior" loading="lazy"></a><figcaption>Corrección de VIN y MODE</figcaption></figure>
-        </div>
-
-        <div class="cta">
-          <a class="btn primary" href="02-gasshield-5lp/docs/v2-documentacion.pdf" target="_blank" rel="noopener">Documentación V2 (PDF)</a>
-          <a class="btn" href="02-gasshield-5lp/docs/v2-bitacora.pdf" target="_blank" rel="noopener">Bitácora V2 (PDF)</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="equipo" aria-labelledby="t-equipo">
-    <div class="inner">
-      <span class="tag"><span class="ref">J3</span> Equipo GasShield 5LP</span>
-      <h2 class="sec" id="t-equipo">Equipo de trabajo</h2>
-      <p class="sec-lead">Todos participamos de forma transversal en análisis, diseño, montaje, pruebas y documentación. Cada integrante publica el proyecto en su propio portafolio.</p>
-      <div class="team">
-        <article class="member me">
-          <div class="who"><span class="ini">HL</span><h3>Hugo Andrés Llanos Benítez</h3></div>
-          <p>Fabricación de la V1 en fresadora CNC, análisis técnico, validación experimental y consolidación de resultados.</p>
-          <div class="links"><a class="primary" href="#gasshield">Este portafolio</a></div>
-        </article>
-        <article class="member">
-          <div class="who"><span class="ini">XM</span><h3>Ximena del Rocío Moreno</h3></div>
-          <p>Diseño analógico y esquemático, manufactura CNC, firmware PSoC 5LP, gestión DFM y documentación.</p>
-          <div class="links">
-            <a class="primary" href="https://ximenamoreno24.github.io/portafolio-analogica/#gasshield" target="_blank" rel="noopener">Portafolio</a>
-            <a href="https://github.com/ximenamoreno24/portafolio-analogica" target="_blank" rel="noopener">Repositorio</a>
-          </div>
-        </article>
-        <article class="member">
-          <div class="who"><span class="ini">DM</span><h3>David Santiago Mondragón</h3></div>
-          <p>Firmware de la PSoC: lectura por ADC, ciclo del calefactor y comunicación serial; pruebas y apoyo en la PCB.</p>
-          <div class="links">
-            <a class="primary" href="https://mondraaa.github.io/PORTAFOLIO/proyectos/gasshield.html" target="_blank" rel="noopener">Portafolio</a>
-            <a href="https://github.com/mondraaa/PORTAFOLIO" target="_blank" rel="noopener">Repositorio</a>
-          </div>
-        </article>
-        <article class="member">
-          <div class="who"><span class="ini">JM</span><h3>Juan Sebastián Meneses</h3></div>
-          <p>Diseño circuital, instrumentación, mediciones y revisión técnica.</p>
-          <div class="links">
-            <a class="primary" href="https://juansebastian09.github.io/JuanSMeneses/" target="_blank" rel="noopener">Portafolio</a>
-            <a href="https://github.com/juansebastian09/JuanSMeneses" target="_blank" rel="noopener">Repositorio</a>
-          </div>
-        </article>
-        <article class="member">
-          <div class="who"><span class="ini">JQ</span><h3>Jhoan Sebastián Quiza</h3></div>
-          <p>Implementación y ajuste de prototipos, pruebas de funcionamiento, firmware y co-diseño de la PCB.</p>
-          <div class="links">
-            <a class="primary" href="https://jhoan-1.github.io/portafolioSebastianQuiza/Gasshield.html" target="_blank" rel="noopener">Portafolio</a>
-            <a href="https://github.com/jhoan-1/portafolioSebastianQuiza" target="_blank" rel="noopener">Repositorio</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre-mi" aria-labelledby="t-sobre">
-    <div class="inner">
-      <span class="tag"><span class="ref">R3</span> Sobre mí</span>
-      <div class="about">
-        <div class="about-text">
-          <h2 class="sec" id="t-sobre">Perfil</h2>
-          <p>Estudiante de Ingeniería Electrónica en la Universidad Surcolombiana, con enfoque en electrónica y mecatrónica. Mi trabajo integra el diseño de circuitos impresos, la programación de microcontroladores y el prototipado 3D para desarrollar soluciones de automatización e instrumentación.</p>
-          <p>Bajo la marca <strong>Nostec</strong> desarrollo proyectos desde el concepto hasta el equipo funcional, como la tarjeta de control de NST-FRC32, una recicladora de PET en filamento, y Digiflex, un dispositivo de rehabilitación con monitoreo por Bluetooth. Ahora diseño una placa de potencia de 4 capas para mi CNC, con fuente de 48 a 24 V y control del husillo.</p>
-          <p>En la universidad hice parte del equipo de <strong>GasShield 5LP</strong>, un shield de monitoreo de CO para PSoC 5LP: fabriqué la primera versión en fresadora CNC y participamos en su rediseño para ensamblaje SMD en JLCPCB.</p>
-        </div>
-        <div class="skills" aria-label="Habilidades">
-          <div class="skill"><h3>Microcontroladores</h3><ul><li>ESP32 · ESP32-S3</li><li>PSoC 5LP</li><li>Arduino</li><li>PlatformIO</li><li>C / C++</li><li>Bluetooth BLE</li></ul></div>
-          <div class="skill"><h3>Diseño de placas</h3><ul><li>EasyEDA</li><li>Esquemáticos</li><li>PCB de 4 capas</li><li>Gerber · BOM · CPL</li><li>Protección ESD y TVS</li><li>Ensamblaje SMT</li><li>DFM · BOM Basic JLCPCB</li></ul></div>
-          <div class="skill"><h3>Prototipado 3D</h3><ul><li>Impresión 3D</li><li>Carcasas a medida</li><li>Piezas mecánicas</li><li>Ensamble del equipo</li></ul></div>
-          <div class="skill"><h3>Fabricación de PCB</h3><ul><li>Fresado CNC</li><li>FlatCAM</li><li>Mach3</li><li>Soldadura THT</li></ul></div>
-          <div class="skill"><h3>Automatización y sensores</h3><ul><li>Control PID</li><li>Motores paso a paso</li><li>MOSFET · DC-DC</li><li>Celdas de carga</li><li>Efecto Hall</li><li>Ultrasonido</li><li>Sensores de gas MQ</li></ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto" aria-labelledby="t-contacto">
-    <div class="inner">
-      <span class="tag"><span class="ref">TP4</span> Contacto</span>
-      <div class="contact">
-        <div>
-          <h2 class="sec" id="t-contacto">Contacto</h2>
-          <p class="sec-lead">Para consultas sobre proyectos, colaboraciones u oportunidades profesionales, puede escribirme por correo o LinkedIn.</p>
-        </div>
-        <div class="contact-links">
-          <div class="mail" id="mail" hidden>
-            <span class="mail-label">Correo</span>
-            <a class="mail-addr" id="mailAddr" href="#contacto"></a>
-            <button class="btn" type="button" id="btnCopy">Copiar correo</button>
-          </div>
-          <a class="btn primary" href="https://www.linkedin.com/in/nostec/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub · Nostec-Dev</a>
-        </div>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/nostec/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub · Nostec-Dev</a>
       </div>
     </div>
   </section>
@@ -786,194 +170,5 @@ footer a:hover { color: var(--ink); }
     <span class="foot-links"><a href="https://www.linkedin.com/in/nostec/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Nostec-Dev/maker-projects" target="_blank" rel="noopener">Código de esta página</a></span>
   </div>
 </footer>
-
-<script>
-// ===================== PARTES DE LA PLACA (posicion en % sobre la imagen) =====================
-const PARTES = [
-  { x: 66.2, y: 63.5, nombre: "ESP32-S3", detalle: "Microcontrolador principal · WiFi y Bluetooth" },
-  { x: 32.8, y: 25.4, nombre: "Drivers A4988 ×2", detalle: "Motores de tracción y bobinado" },
-  { x: 76.4, y: 16.4, nombre: "MOSFETs AOD4184A", detalle: "Etapa de potencia: calefactor y ventilador" },
-  { x: 35.4, y: 62.8, nombre: "Regulador conmutado 5 V", detalle: "SXL1509 con inductor de 47 µH" },
-  { x: 15.3, y: 44.8, nombre: "Entrada 12 / 24 V", detalle: "Protección contra transitorios (TVS)" },
-  { x: 61.1, y: 89.7, nombre: "USB-C", detalle: "Programación con protección ESD" },
-];
-
-// Gestion de Placa CNC (posiciones medidas sobre el render de la rev 2.7)
-const PARTES_CNC = [
-  { x: 73.9, y: 80.9, nombre: "Entrada de 48 V", detalle: "Fusible ATO 10 A y TVS SMCJ51A" },
-  { x: 55.9, y: 63.5, nombre: "P-MOSFET SQM100P10", detalle: "Protección contra polaridad inversa" },
-  { x: 38.0, y: 73.7, nombre: "LM5116", detalle: "Controlador del buck 48 → 24 V" },
-  { x: 13.9, y: 64.5, nombre: "MOSFETs CSD19534Q5A", detalle: "Conmutación del buck · 100 V" },
-  { x: 14.2, y: 50.6, nombre: "Inductor de 33 µH", detalle: "Etapa de potencia del buck" },
-  { x: 31.5, y: 31.6, nombre: "Filtro de 4,7 µH", detalle: "Salida de 24 V para la DLC32" },
-  { x: 50.9, y: 20.8, nombre: "Driver TLP250H", detalle: "Recibe el PWM de la DLC32" },
-  { x: 66.1, y: 41.8, nombre: "MOSFET IRFB4110", detalle: "Enciende el husillo de 48 V" },
-];
-
-// ===================== LISTA DE PROYECTOS =====================
-// Agrega un bloque por proyecto. La pagina los ordena por codigo.
-// categorias: una o varias de CATEGORIAS. foto: imagen horizontal 4:3 dentro de la carpeta del proyecto.
-const CATEGORIAS = ["Instrumentación", "IoT y Bluetooth", "Control", "Potencia", "Comunicaciones"];
-
-const PROYECTOS = [
-  {
-    codigo: "P01",
-    carpeta: "01-ejercitador-fuerza",
-    nombre: "Digiflex",
-    area: "Ejercitador de fuerza · Rehabilitación",
-    categorias: ["Instrumentación", "IoT y Bluetooth"],
-    foto: "img/portada.jpg",
-    fecha: "2026-11",
-    resumen: "Dispositivo de rehabilitación que mide la fuerza de agarre con una celda de carga de 20 kg. Presenta fuerza y tiempo sostenido en pantalla OLED y en una aplicación web vía Bluetooth, con recomendaciones en tiempo real e informe PDF por sesión.",
-    tecnologias: ["ESP32", "HX711", "OLED I2C", "Bluetooth BLE"],
-    doc: "documentacion/",             // pagina de documentacion dentro de la carpeta
-    app: "Panel en vivo",              // opcional: si el proyecto tiene aplicacion en la raiz de la carpeta
-  },
-];
-// ==============================================================
-
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-const $ = (id) => document.getElementById(id);
-
-function el(tag, attrs, texto) {
-  const e = document.createElement(tag);
-  Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
-  if (texto != null) e.textContent = texto;
-  return e;
-}
-
-// Puntos sobre cada placa y su lista
-function placa(stageId, listaId, partes) {
-  const stage = $(stageId), lista = $(listaId);
-  const pins = [], items = [];
-  function marcar(i, on) { pins[i].classList.toggle("on", on); items[i].classList.toggle("on", on); }
-  partes.forEach((p, i) => {
-    const pin = el("span", { class: "pin", "aria-hidden": "true" }, String(i + 1));
-    pin.style.left = p.x + "%"; pin.style.top = p.y + "%";
-    stage.append(pin); pins.push(pin);
-    const li = el("li", { tabindex: "0" });
-    const txt = el("span", {}, p.nombre);
-    txt.append(el("small", {}, p.detalle));
-    li.append(el("b", {}, String(i + 1)), txt);
-    lista.append(li); items.push(li);
-    [li, pin].forEach((n) => {
-      n.addEventListener("mouseenter", () => marcar(i, true));
-      n.addEventListener("mouseleave", () => marcar(i, false));
-    });
-    li.addEventListener("focus", () => marcar(i, true));
-    li.addEventListener("blur", () => marcar(i, false));
-    li.addEventListener("click", () => { items.forEach((_, j) => marcar(j, j === i)); });
-  });
-}
-placa("stage", "parts", PARTES);
-placa("stage-cnc", "parts-cnc", PARTES_CNC);
-
-// Enlace al codigo en GitHub, deducido de la direccion de GitHub Pages
-function enlaceCodigo(carpeta) {
-  const host = location.hostname;
-  if (!host.endsWith(".github.io")) return null;
-  const usuario = host.replace(".github.io", "");
-  const repo = location.pathname.split("/").filter(Boolean)[0];
-  return repo ? "https://github.com/" + usuario + "/" + repo + "/tree/main/" + carpeta : null;
-}
-
-let categoria = "Todos";
-function pintar() {
-  const q = $("q").value.trim().toLowerCase();
-  const lista = PROYECTOS
-    .slice()
-    .sort((a, b) => a.codigo.localeCompare(b.codigo))
-    .filter((p) => categoria === "Todos" || (p.categorias || []).includes(categoria))
-    .filter((p) => !q || [p.codigo, p.nombre, p.area, p.resumen, ...p.tecnologias, ...(p.categorias || [])].join(" ").toLowerCase().includes(q));
-
-  const grid = $("grid");
-  grid.textContent = "";
-  lista.forEach((p) => {
-    const card = el("article", { class: "card" });
-    if (p.foto) {
-      const shot = el("a", { class: "shot", href: p.carpeta + "/" + (p.doc || ""), tabindex: "-1", "aria-hidden": "true" });
-      shot.append(el("img", { src: p.carpeta + "/" + p.foto, alt: "", loading: "lazy" }));
-      card.append(shot);
-    }
-    const top = el("div", { class: "card-top" });
-    top.append(el("span", { class: "code" }, p.codigo), el("span", { class: "cat" }, (p.categorias || []).join(" · ")));
-    const [anio, mes] = (p.fecha || "").split("-");
-    const fecha = mes ? MESES[parseInt(mes, 10) - 1] + " " + anio : anio;
-    const tags = el("div", { class: "tags" });
-    p.tecnologias.forEach((t) => tags.append(el("span", {}, t)));
-    const links = el("div", { class: "links" });
-    links.append(el("a", { class: "primary", href: p.carpeta + "/" + (p.doc || "") }, "Ver proyecto"));
-    if (p.app) links.append(el("a", { href: p.carpeta + "/" }, p.app));
-    const codigo = enlaceCodigo(p.carpeta);
-    if (codigo) links.append(el("a", { href: codigo, target: "_blank", rel: "noopener" }, "Código"));
-    card.append(top, el("h3", {}, p.nombre), el("div", { class: "meta" }, [p.area, fecha].filter(Boolean).join(" · ")), el("p", {}, p.resumen), tags, links);
-    grid.append(card);
-  });
-  $("empty").hidden = lista.length > 0;
-  $("count").textContent = lista.length + (lista.length === 1 ? " proyecto" : " proyectos");
-}
-
-// Filtros: solo las categorias que tienen proyectos
-const usadas = CATEGORIAS.filter((c) => PROYECTOS.some((p) => (p.categorias || []).includes(c)));
-["Todos", ...usadas].forEach((c) => {
-  const b = el("button", { type: "button", "aria-pressed": String(c === categoria) }, c);
-  b.addEventListener("click", () => {
-    categoria = c;
-    document.querySelectorAll("#filters button").forEach((x) => x.setAttribute("aria-pressed", String(x.textContent === c)));
-    pintar();
-  });
-  $("filters").append(b);
-});
-$("q").addEventListener("input", pintar);
-pintar();
-
-// Pestanas: proyectos en proceso y versiones del GasShield (cada grupo por separado)
-(function pestanas() {
-  document.querySelectorAll(".vtabs").forEach((grupo) => {
-    const tabs = grupo.querySelectorAll('[role="tab"]');
-    function abrir(t) {
-      tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
-    }
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => abrir(t));
-      t.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; abrir(n); n.focus();
-      });
-    });
-    abrir(tabs[0]);
-  });
-  // Enlace directo a una pestana, por ejemplo .../maker-projects/#placa-cnc
-  function desdeEnlace(saltar) {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const tab = id && document.querySelector('[role="tab"][aria-controls="' + CSS.escape(id) + '"]');
-    if (!tab) return;
-    tab.click();
-    if (!saltar) return;
-    const barra = document.querySelector(".nav").offsetHeight + 16;
-    scrollTo({ top: tab.closest(".vtabs").getBoundingClientRect().top + scrollY - barra });
-  }
-  desdeEnlace(false);   // abre la pestana antes de que el navegador salte al enlace
-  addEventListener("load", () => setTimeout(() => desdeEnlace(true), 0));   // y luego deja visibles las pestanas
-  addEventListener("hashchange", () => desdeEnlace(true));
-})();
-
-// Correo de contacto: se arma aqui para que los programas de spam no lo lean del codigo
-(function correo() {
-  const dir = ["u20241220056", "usco.edu.co"].join("@");
-  const a = $("mailAddr"), b = $("btnCopy");
-  a.textContent = dir; a.href = "mailto:" + dir;
-  $("mail").hidden = false;
-  b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(dir); b.textContent = "Copiado"; }
-    catch (e) {
-      const r = document.createRange(); r.selectNodeContents(a);
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      b.textContent = "Selecciónalo y cópialo";
-    }
-    setTimeout(() => { b.textContent = "Copiar correo"; }, 2000);
-  });
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GasShield 5LP · Monitor de monóxido de carbono para PSoC 5LP · Nostec</title>
+<meta name="description" content="GasShield 5LP: shield para PSoC 5LP que mide monóxido de carbono con un MQ-7. Prototipo fabricado en fresadora CNC y rediseño para ensamblaje SMD. Proyecto académico, Universidad Surcolombiana.">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GasShield 5LP · Nostec">
+<meta property="og:description" content="Shield de monitoreo de CO para PSoC 5LP: V1 fabricada en fresadora CNC y V2 rediseñada para ensamblaje SMD.">
+<meta property="og:image" content="https://nostec-dev.github.io/maker-projects/02-gasshield-5lp/img/compartir.jpg">
+<meta property="og:url" content="https://nostec-dev.github.io/maker-projects/02-gasshield-5lp/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/nostec.css">
+<script src="../assets/nostec.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación">
+  <div class="inner">
+    <a class="brand" href="../"><img src="../img/icono.png" alt="" width="28" height="28">Nostec</a>
+    <span class="crumb"><a href="../#universidad">Proyectos universitarios</a> / GasShield 5LP</span>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="inner">
+    <div>
+      <div class="kick"><span class="code">Universidad</span> Electrónica Analógica III · USCO</div>
+      <h1>GasShield 5LP</h1>
+      <p class="subtitle">Monitor de monóxido de carbono para PSoC 5LP</p>
+      <p class="lead">Tarjeta de expansión para el kit CY8CKIT-059 que mide CO con un sensor MQ-7 y avisa con un semáforo de LEDs. Tuvo dos etapas: un prototipo fabricado en fresadora CNC y un rediseño para ensamblaje SMD.</p>
+      <dl class="facts">
+        <div><dt>Tipo</dt><dd>Proyecto de curso en equipo</dd></div>
+        <div><dt>Fecha</dt><dd>2026</dd></div>
+        <div><dt>Plataforma</dt><dd>PSoC 5LP · EasyEDA</dd></div>
+      </dl>
+      <div class="role">
+        <b>Mi parte</b>
+        <p>Fabriqué la V1 en fresadora CNC y trabajé en el análisis técnico, la validación experimental y la consolidación de resultados. También participé en el rediseño V2 para ensamblaje SMD en JLCPCB.</p>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <a href="img/v1-fresado-cnc.jpg" target="_blank" rel="noopener"><img src="img/v1-fresado-cnc.jpg" alt="Fresadora CNC aislando las pistas de la placa de cobre del shield" width="1188" height="891"></a>
+      <figcaption>Fresado de pistas por aislamiento en la CNC</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="inner body">
+  <details class="toc" open>
+    <summary>Contenido</summary>
+    <ol>
+      <li><a href="#problema"><b>01</b>El problema</a></li>
+      <li><a href="#v1"><b>02</b>V1: prototipo en CNC</a></li>
+      <li><a href="#pruebas"><b>03</b>Pruebas de la V1</a></li>
+      <li><a href="#problemas"><b>04</b>Problemas resueltos</a></li>
+      <li><a href="#v2"><b>05</b>V2: diseño para manufactura</a></li>
+      <li><a href="#costo"><b>06</b>Costo de la V2</a></li>
+      <li><a href="#estado"><b>07</b>Estado</a></li>
+    </ol>
+  </details>
+
+  <main class="doc" id="contenido">
+    <section class="sec" id="problema">
+      <div class="sec-h"><b>01</b><h2>El problema</h2></div>
+      <p>En el Laboratorio de Aguas hay hornos de calcinación de biomasa y no había ningún instrumento de monitoreo ambiental. La propuesta fue una tarjeta que se monta sobre el kit PSoC 5LP, mide el monóxido de carbono con un sensor MQ-7 y avisa con un semáforo de LEDs.</p>
+      <p>El MQ-7 necesita que su calefactor alterne entre <strong>5 V durante 60 s</strong> (purga) y <strong>1,4 V durante 90 s</strong> (sensado), todo desde una alimentación externa de 5 V y sin meter ruido en el ADC de la PSoC. La meta era una variación mínima de 0,5 V en la señal ante CO.</p>
+    </section>
+
+    <section class="sec" id="v1">
+      <div class="sec-h"><b>02</b><h2>V1: prototipo fabricado en CNC</h2></div>
+      <p><span class="status" data-s="hecho">Fabricado y probado</span></p>
+      <p>PCB monocapa de 80 × 50 mm con componentes de agujero pasante, fabricada en fresadora CNC.</p>
+      <h3>Fabricación</h3>
+      <ul>
+        <li><strong>Diseño:</strong> esquemático y ruteo en EasyEDA, con pistas de 0,8 mm pensadas para fresado.</li>
+        <li><strong>CAM:</strong> Gerber procesados en FlatCAM y fresado en Mach3 con broca en V de 0,1 mm a 30°.</li>
+        <li><strong>Perforado y ensamble:</strong> 45 agujeros de 0,75 mm, soldadura THT y un adaptador mecánico para el sensor.</li>
+      </ul>
+      <h3>Decisiones de diseño</h3>
+      <ul>
+        <li><strong>Sin LM317:</strong> se descartó porque necesita más de 7 V de entrada.</li>
+        <li><strong>Sin PWM directo:</strong> el ruido de conmutación contaminaba la lectura del ADC.</li>
+        <li><strong>Transistor 2N2222A</strong> con resistencia limitadora fija: ≈ 1,43 V en la fase baja del calefactor.</li>
+        <li><strong>Semáforo:</strong> verde por debajo de 30 ppm, amarillo de 30 a 87 ppm y rojo por encima, con umbrales ajustados a referencias de la OMS.</li>
+      </ul>
+      <div class="pair">
+        <figure class="shot white"><a href="img/v1-esquematico.jpg" target="_blank" rel="noopener"><img src="img/v1-esquematico.jpg" alt="Esquemático del shield V1 en EasyEDA" width="990" height="488" loading="lazy"></a><figcaption>Esquemático en EasyEDA</figcaption></figure>
+        <figure class="shot"><a href="img/v1-layout.jpg" target="_blank" rel="noopener"><img src="img/v1-layout.jpg" alt="Ruteo monocapa de 80 por 50 milímetros" width="1042" height="687" loading="lazy"></a><figcaption>Ruteo monocapa para la CNC</figcaption></figure>
+      </div>
+      <div class="gallery">
+        <figure><a href="img/v1-placa-fresada.jpg" target="_blank" rel="noopener"><img src="img/v1-placa-fresada.jpg" alt="Placa de cobre recién fresada y perforada" width="787" height="1400" loading="lazy"></a><figcaption>Placa fresada y perforada</figcaption></figure>
+        <figure><a href="img/v1-ensamblada.jpg" target="_blank" rel="noopener"><img src="img/v1-ensamblada.jpg" alt="Shield ensamblado con el sensor MQ-7 y los LEDs del semáforo" width="787" height="1400" loading="lazy"></a><figcaption>Prototipo ensamblado</figcaption></figure>
+        <figure class="fit"><a href="img/v1-mediciones.jpg" target="_blank" rel="noopener"><img src="img/v1-mediciones.jpg" alt="Mediciones con multímetro de la corriente y la tensión del calefactor en las dos fases" width="981" height="1400" loading="lazy"></a><figcaption>Mediciones del calefactor</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="pruebas">
+      <div class="sec-h"><b>03</b><h2>Pruebas de la V1</h2></div>
+      <div class="figures">
+        <div class="fig"><b>5 V / 1,4 V</b><span>Ciclo del calefactor</span></div>
+        <div class="fig"><b>60 s / 90 s</b><span>Purga / sensado</span></div>
+        <div class="fig"><b>+1,75 V</b><span>Excursión ante gas</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>Especificación</th><th>Medido en la PCB</th></tr></thead>
+          <tbody>
+            <tr><td>Consumo purga / sensado</td><td>≤ 200 mA</td><td class="ok">140,2 / 47,5 mA</td></tr>
+            <tr><td>Calefactor, fase alta</td><td>4,7 ± 0,3 V</td><td class="ok">4,59 V</td></tr>
+            <tr><td>Calefactor, fase baja</td><td>1,4 ± 0,1 V</td><td class="ok">1,39 V</td></tr>
+            <tr><td>Temporización</td><td>60 s / 90 s</td><td class="ok">≈ 60 s / ≈ 90 s</td></tr>
+            <tr><td>Excursión ante gas</td><td>≥ 0,5 V</td><td class="ok">+1,75 V</td></tr>
+            <tr><td>Alerta visual</td><td>Paso a rojo</td><td class="ok">≈ 10 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">En protoboard la línea base fue de 0,925 a 0,941 V en aire limpio. Los valores en ppm son estimaciones del firmware sin calibración certificada.</p>
+      <div class="pair">
+        <figure class="shot"><a href="img/v1-prueba-humo.jpg" target="_blank" rel="noopener"><img src="img/v1-prueba-humo.jpg" alt="Secuencia de prueba con humo: LED verde, luego rojo y de vuelta a verde" width="1400" height="860" loading="lazy"></a><figcaption>Prueba con humo: verde → rojo → verde</figcaption></figure>
+        <figure class="shot white"><a href="img/v1-telemetria.jpg" target="_blank" rel="noopener"><img src="img/v1-telemetria.jpg" alt="Gráficas del voltaje del sensor y del CO estimado cruzando los umbrales amarillo y rojo" width="1280" height="832" loading="lazy"></a><figcaption>Telemetría por puerto serie</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="problemas">
+      <div class="sec-h"><b>04</b><h2>Problemas resueltos</h2></div>
+      <ul>
+        <li><strong>LED verde siempre encendido:</strong> el emisor del transistor había quedado flotante; se conectó a GND.</li>
+        <li><strong>Lectura de ≈ 99 ppm en aire limpio:</strong> faltaba el factor de normalización del fabricante (÷ 27,5).</li>
+        <li><strong>Umbrales poco sensibles (35 y 100 ppm):</strong> se bajaron a 30 y 87 ppm.</li>
+        <li><strong>Pérdida de sensibilidad tras barnizar la placa:</strong> los solventes de la laca afectaron la malla catalítica del sensor. Se corrigió con curado térmico y se definió barnizar antes de montar el MQ-7.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="v2">
+      <div class="sec-h"><b>05</b><h2>V2: diseño para manufactura</h2></div>
+      <p><span class="status" data-s="diseno">Diseñado y cotizado · no fabricado</span></p>
+      <p>La meta fue llevar el prototipo a una placa lista para ensamblaje SMT: fase alta del calefactor regulada en 5,0 ± 0,1 V, ERC y DRC sin errores y un costo de lote menor a USD 20 sin cupones.</p>
+      <figure class="shot white"><a href="img/v2-versiones.jpg" target="_blank" rel="noopener"><img src="img/v2-versiones.jpg" alt="Comparación de la placa V1 fresada con los diseños V2.0 azul y V2.1 verde" width="1400" height="466" loading="lazy"></a><figcaption>De la V1 fresada a los diseños V2.0 (azul) y V2.1 (verde)</figcaption></figure>
+      <h3>Qué cambia frente a la V1</h3>
+      <ul>
+        <li><strong>PCB de 2 capas en FR-4</strong> con componentes SMD, revisada con ERC y DRC sin errores.</li>
+        <li><strong>MOSFET AO3400A</strong> en lugar del 2N2222A: menos caída en la fase alta del calefactor.</li>
+        <li><strong>Segundo canal de sensado</strong> para tener dos sensores (MQ-7 y MQ-9) en la misma placa.</li>
+        <li><strong>Zumbador piezoeléctrico</strong> como alerta sonora, además del semáforo.</li>
+        <li><strong>Bus I2C</strong> para conectar una pantalla LCD.</li>
+        <li><strong>Selector de modo</strong> por jumper: DEMO (1 s) y NORMAL (60/90 s), y <strong>fusible</strong> en la entrada.</li>
+      </ul>
+      <div class="gallery wide">
+        <figure class="fit"><a href="img/v2-serigrafia.jpg" target="_blank" rel="noopener"><img src="img/v2-serigrafia.jpg" alt="Serigrafía de advertencia, guía del jumper MODE y rótulos de la placa" width="1400" height="655" loading="lazy"></a><figcaption>Serigrafía y rótulos</figcaption></figure>
+        <figure class="fit"><a href="img/v2-gerber.jpg" target="_blank" rel="noopener"><img src="img/v2-gerber.jpg" alt="Revisión de Gerber antes y después de corregir las pistas de los LEDs" width="1400" height="883" loading="lazy"></a><figcaption>Revisión de Gerber</figcaption></figure>
+        <figure class="fit"><a href="img/v2-vin-mode.jpg" target="_blank" rel="noopener"><img src="img/v2-vin-mode.jpg" alt="Corrección de las entradas VIN y MODE en la capa superior" width="1400" height="670" loading="lazy"></a><figcaption>Corrección de VIN y MODE</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="costo">
+      <div class="sec-h"><b>06</b><h2>Costo: de USD 29,98 a USD 15,65</h2></div>
+      <p>En la cotización de la V2.0, los cargos por piezas <strong>Extended</strong> de JLCPCB eran el 41 % del total. En la V2.1 se reemplazaron las 18 referencias Extended por equivalentes del catálogo <strong>Basic</strong>:</p>
+      <ul>
+        <li>Un arreglo de tres resistores SMD en paralelo para la etapa de potencia en fase baja.</li>
+        <li>Un divisor de tensión fijo calibrado.</li>
+        <li>Una bornera de alimentación estándar.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>V1.0 CNC</th><th>V2.0</th><th>V2.1</th></tr></thead>
+          <tbody>
+            <tr><td>Tecnología</td><td>1 capa fresada</td><td>2 capas FR-4</td><td>2 capas FR-4</td></tr>
+            <tr><td>Sensores</td><td>1</td><td>2</td><td>2</td></tr>
+            <tr><td>Conmutación</td><td>BJT 2N2222A</td><td>MOSFET AO3400A</td><td>MOSFET AO3400A</td></tr>
+            <tr><td>Piezas Extended</td><td>No aplica (THT)</td><td>18</td><td class="ok">0</td></tr>
+            <tr><td>Costo de lote</td><td>Fabricación local</td><td>USD 29,98</td><td class="ok">USD 15,65</td></tr>
+            <tr><td>Estado</td><td>Fabricada y probada</td><td>Cotizada</td><td>Cotizada</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot white"><a href="img/v2-costos.jpg" target="_blank" rel="noopener"><img src="img/v2-costos.jpg" alt="Gráfico de barras del costo por concepto: V2.0 USD 29,98 y V2.1 USD 15,65 frente al límite de USD 20" width="1400" height="451" loading="lazy"></a><figcaption>Desglose de la cotización frente al límite de USD 20 · −47,8 %</figcaption></figure>
+      <p class="note">Cotización en JLCPCB para 5 PCB, 2 de ellas con ensamblaje SMD, sin cupones. No incluye componentes THT ni envío.</p>
+    </section>
+
+    <section class="sec" id="estado">
+      <div class="sec-h"><b>07</b><h2>Estado</h2></div>
+      <ol class="steps">
+        <li data-s="hecho"><i></i><span>V1.0 · prototipo fresado en CNC</span><em>Fabricado y probado</em></li>
+        <li data-s="hecho"><i></i><span>V2.0 · diseño SMD de 2 capas</span><em>Cotizado</em></li>
+        <li data-s="hecho"><i></i><span>V2.1 · costo optimizado</span><em>Cotizado</em></li>
+        <li><i></i><span>Fabricación de la V2</span><em>No fabricada</em></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>Hugo Andrés Llanos Benítez · Nostec</span>
+    <span class="foot-links"><a href="../">Todos los proyectos</a><a href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

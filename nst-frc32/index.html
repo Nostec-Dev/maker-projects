@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NST-FRC32 · Placa de control para una recicladora de PET · Nostec</title>
+<meta name="description" content="NST-FRC32: placa de control con ESP32-S3 para una máquina que convierte botellas PET en filamento para impresión 3D. Calefactor con PID, dos motores paso a paso y sensor de filamento.">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NST-FRC32 · Nostec">
+<meta property="og:description" content="Placa de control con ESP32-S3 para una recicladora de botellas PET en filamento para impresión 3D.">
+<meta property="og:image" content="https://nostec-dev.github.io/maker-projects/nst-frc32/img/compartir.jpg">
+<meta property="og:url" content="https://nostec-dev.github.io/maker-projects/nst-frc32/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/nostec.css">
+<script src="../assets/nostec.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación">
+  <div class="inner">
+    <a class="brand" href="../"><img src="../img/icono.png" alt="" width="28" height="28">Nostec</a>
+    <span class="crumb"><a href="../#propios">Proyectos propios</a> / NST-FRC32</span>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="inner">
+    <div>
+      <div class="kick"><span class="code">Proyecto propio</span> Reciclaje · Impresión 3D</div>
+      <h1>NST-FRC32</h1>
+      <p class="subtitle">Placa de control para una recicladora de PET</p>
+      <p class="lead">Tarjeta principal de una máquina de código abierto que convierte botellas PET en filamento para impresión 3D. Con un ESP32-S3 controla la temperatura del calefactor, dos motores paso a paso y la medición del filamento.</p>
+      <dl class="facts">
+        <div><dt>Estado</dt><dd><span class="status" data-s="proceso">V1.0 fabricada · firmware en desarrollo</span></dd></div>
+        <div><dt>Fecha</dt><dd>Julio 2026 · V1.0</dd></div>
+        <div><dt>Plataforma</dt><dd>ESP32-S3 · EasyEDA</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Nostec-Dev/NST-FRC32" target="_blank" rel="noopener">Repositorio en GitHub</a>
+        <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/hardware/NST-FRC32_Mainboard_Schematic.pdf" target="_blank" rel="noopener">Esquemático (PDF)</a>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <a href="img/render-3d.png" target="_blank" rel="noopener"><img src="img/render-3d.png" alt="Render 3D de la placa NST-FRC32 con el módulo ESP32-S3, dos zócalos para drivers de motor, MOSFETs, conectores y USB-C" width="687" height="669"></a>
+      <figcaption>Placa principal V1.0 · render 3D</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="inner body">
+  <details class="toc" open>
+    <summary>Contenido</summary>
+    <ol>
+      <li><a href="#que-hace"><b>01</b>Qué hace</a></li>
+      <li><a href="#arquitectura"><b>02</b>Arquitectura</a></li>
+      <li><a href="#bloques"><b>03</b>Bloques del circuito</a></li>
+      <li><a href="#mapa"><b>04</b>Mapa de la placa</a></li>
+      <li><a href="#decisiones"><b>05</b>Decisiones de diseño</a></li>
+      <li><a href="#limitaciones"><b>06</b>Limitaciones de la V1.0</a></li>
+      <li><a href="#estado"><b>07</b>Estado</a></li>
+      <li><a href="#archivos"><b>08</b>Archivos</a></li>
+    </ol>
+  </details>
+
+  <main class="doc" id="contenido">
+    <section class="sec" id="que-hace">
+      <div class="sec-h"><b>01</b><h2>Qué hace</h2></div>
+      <p>La placa reúne todo lo que necesita la recicladora:</p>
+      <ul>
+        <li><strong>Calentar</strong> el bloque del hotend con un cartucho calefactor y medir su temperatura con un termistor, con control PID en el firmware.</li>
+        <li><strong>Mover dos motores paso a paso</strong> con drivers A4988: uno de tracción que jala el filamento y otro para el carrete.</li>
+        <li><strong>Medir el filamento</strong> con un sensor de efecto Hall SS49E.</li>
+        <li><strong>Ventilar</strong> con un ventilador controlado por PWM y otro siempre encendido.</li>
+        <li><strong>Recibir órdenes</strong> de un encoder rotativo, un paro de emergencia y el bus I2C, por ejemplo una pantalla.</li>
+        <li><strong>Conectarse</strong> por WiFi y Bluetooth, y programarse por USB-C.</li>
+      </ul>
+      <p>Funciona con una fuente de 12 o 24 V. El calefactor, los ventiladores y los motores trabajan al voltaje de la fuente, así que se eligen de 12 o de 24 V según la fuente.</p>
+      <div class="figures">
+        <div class="fig"><b>ESP32-S3</b><span>16 MB flash · 8 MB PSRAM</span></div>
+        <div class="fig"><b>12 / 24 V</b><span>Entrada DC</span></div>
+        <div class="fig"><b>2 motores</b><span>Drivers A4988</span></div>
+        <div class="fig"><b>2 salidas</b><span>MOSFET de potencia</span></div>
+        <div class="fig"><b>73</b><span>Componentes</span></div>
+        <div class="fig"><b>≈ USD 13</b><span>En componentes, sin A4988 ni antena</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="arquitectura">
+      <div class="sec-h"><b>02</b><h2>Arquitectura</h2></div>
+      <div class="flow-wrap" aria-label="Diagrama de bloques">
+        <span class="flow-label">Alimentación</span>
+        <div class="flow">
+          <div class="node"><strong>Fuente 12 / 24 V</strong><span>Con fusible externo de 10 A</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>TVS SMCJ28A</strong><span>Recorta los picos</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>SXL1509</strong><span>Conmutado a 5 V</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>AMS1117</strong><span>3,3 V para la lógica</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node core"><strong>ESP32-S3</strong><span>WROOM-1U-N16R8</span></div>
+        </div>
+        <span class="flow-label">Control</span>
+        <div class="flow">
+          <div class="node"><strong>Sensores y entradas</strong><span>Termistor · SS49E · encoder · E-STOP · I2C</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node core"><strong>ESP32-S3</strong><span>PID, motores y lógica</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>2 × A4988</strong><span>Tracción y carrete</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Q1 y Q2</strong><span>Calefactor y ventilador</span></div>
+        </div>
+      </div>
+      <figure class="shot white">
+        <a href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/hardware/NST-FRC32_Mainboard_Schematic.pdf" target="_blank" rel="noopener"><img src="img/esquematico.png" alt="Esquemático de una hoja con los bloques de alimentación, control, indicadores, potencia, señales y motores" width="2917" height="1981" loading="lazy"></a>
+        <figcaption>Esquemático V1.0 · toca la imagen para abrir el PDF</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="bloques">
+      <div class="sec-h"><b>03</b><h2>Bloques del circuito</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bloque</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td>Alimentación</td><td>Entrada de 12 o 24 V con TVS SMCJ28A, regulador conmutado SXL1509 a 5 V (150 kHz) y AMS1117 a 3,3 V. El USB-C también da 5 V a través de un diodo, así que se puede programar sin la fuente.</td></tr>
+            <tr><td>Control</td><td>ESP32-S3-WROOM-1U-N16R8 con botones RESET y BOOT, y USB nativo en GPIO19 y GPIO20. Es la versión 1U: necesita una antena externa de 2,4 GHz con conector U.FL.</td></tr>
+            <tr><td>Potencia</td><td>Q1 y Q2 (AOD4184A) conmutan el negativo del calefactor (GPIO6) y del ventilador (GPIO17), con diodos B340A para las cargas inductivas. <code>FAN-ON</code> tiene siempre el voltaje de la fuente.</td></tr>
+            <tr><td>Motores</td><td>Dos zócalos para A4988: tracción (STEP en GPIO7, DIR en GPIO15) y carrete (GPIO9 y GPIO10). La señal EN es común (GPIO16) y los micropasos se eligen con interruptores DIP.</td></tr>
+            <tr><td>Señales</td><td>Termistor (GPIO4) y sensor Hall (GPIO5) en el ADC1. El encoder y el paro de emergencia tienen pull-up y filtro RC, el I2C tiene pull-up, y el encoder y el I2C llevan además protección ESD.</td></tr>
+            <tr><td>Indicadores</td><td>LED <code>ON</code> con los 3,3 V y LED <code>HS</code> manejado por GPIO42.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="mapa">
+      <div class="sec-h"><b>04</b><h2>Mapa de la placa</h2></div>
+      <div class="map stack">
+        <figure class="map-img">
+          <a href="img/mapa-conectores.png" target="_blank" rel="noopener"><img src="img/mapa-conectores.png" alt="Cara superior de la placa generada desde los Gerber, con 18 números sobre los conectores, botones, LEDs y MOSFETs" width="1400" height="1408" loading="lazy"></a>
+        </figure>
+        <ol class="legend cols">
+          <li><b>1</b><span><code>+24/12V-</code><small>Entrada de la fuente</small></span></li>
+          <li><b>2</b><span><code>FAN-ON</code><small>Ventilador siempre encendido</small></span></li>
+          <li><b>3</b><span><code>THERMISTOR</code><small>Termistor del bloque calefactor</small></span></li>
+          <li><b>4</b><span><code>ENCODER</code><small>Encoder rotativo</small></span></li>
+          <li><b>5</b><span><code>I2C</code><small>Pantalla u otro dispositivo I2C</small></span></li>
+          <li><b>6</b><span>USB-C<small>Programación, monitor serie y 5 V</small></span></li>
+          <li><b>7</b><span><code>SS49E</code><small>Sensor Hall del filamento</small></span></li>
+          <li><b>8</b><span><code>BOOT</code><small>Modo de carga de firmware</small></span></li>
+          <li><b>9</b><span><code>RESET</code><small>Reinicio</small></span></li>
+          <li><b>10</b><span><code>E-STOP</code><small>Paro de emergencia</small></span></li>
+          <li><b>11</b><span><code>ON</code> y <code>HS</code><small>LEDs de encendido y de estado</small></span></li>
+          <li><b>12</b><span><code>FAN-PWM</code><small>Ventilador controlado por el firmware</small></span></li>
+          <li><b>13</b><span><code>SPOOL-MOTOR</code><small>Motor del carrete</small></span></li>
+          <li><b>14</b><span><code>PULLER-MOTOR</code><small>Motor de tracción</small></span></li>
+          <li><b>15</b><span><code>HEATER</code><small>Cartucho calefactor</small></span></li>
+          <li><b>16</b><span><code>SW-M1</code><small>Micropasos del driver de tracción</small></span></li>
+          <li><b>17</b><span><code>SM-M2</code><small>Micropasos del driver del carrete</small></span></li>
+          <li><b>18</b><span><code>Q1</code> y <code>Q2</code><small>MOSFETs del calefactor y del ventilador</small></span></li>
+        </ol>
+      </div>
+      <div class="pair">
+        <figure class="shot"><a href="img/placa-superior.png" target="_blank" rel="noopener"><img src="img/placa-superior.png" alt="Cara superior de la placa generada desde los Gerber" width="1400" height="1408" loading="lazy"></a><figcaption>Cara superior, desde los Gerber</figcaption></figure>
+        <figure class="shot"><a href="img/placa-inferior.png" target="_blank" rel="noopener"><img src="img/placa-inferior.png" alt="Cara inferior de la placa vista desde abajo, generada desde los Gerber" width="1400" height="1408" loading="lazy"></a><figcaption>Cara inferior, vista desde abajo</figcaption></figure>
+      </div>
+      <p>PCB de 2 capas de ≈ 67 × 68 mm, con todos los componentes SMD en la cara superior y cuatro agujeros para tornillos M2.</p>
+    </section>
+
+    <section class="sec" id="decisiones">
+      <div class="sec-h"><b>05</b><h2>Decisiones de diseño</h2></div>
+      <ul>
+        <li><strong>Entradas analógicas en el ADC1.</strong> El termistor y el sensor Hall van al ADC1 del ESP32-S3, que sigue funcionando con el WiFi activo; el ADC2 no.</li>
+        <li><strong>Calefactor apagado al arrancar.</strong> R5 y R6 (10 kΩ a GND) mantienen apagados los MOSFETs mientras el ESP32 arranca o si el firmware se cuelga sin configurar los pines.</li>
+        <li><strong>Termistor como en las impresoras 3D.</strong> 4,7 kΩ hacia 3,3 V. Una lectura cercana a 3,3 V indica el termistor desconectado y una cercana a 0 V, en corto; en los dos casos el firmware debe apagar el calefactor.</li>
+        <li><strong>Entradas limpias.</strong> El encoder y el paro de emergencia tienen un filtro de ≈ 1 ms (10 kΩ y 100 nF) contra el rebote de los contactos, y las líneas del encoder y del I2C tienen protección ESD (PJSRV05-4 y USBLC6-2SC6).</li>
+        <li><strong>USB-C con cualquier cargador.</strong> Resistencias de 5,1 kΩ en los pines CC, y un diodo que evita que la fuente de 12/24 V empuje corriente hacia el computador.</li>
+        <li><strong>Rango de alimentación.</strong> El límite lo ponen el TVS (28 V), los electrolíticos (35 V) y los A4988 (8 a 35 V): 24 V nominales como máximo y 12 V como mínimo práctico.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="limitaciones">
+      <div class="sec-h"><b>06</b><h2>Limitaciones de la V1.0</h2></div>
+      <p>Lo que la placa no tiene y lo que cambiaría en una V1.1:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Limitación</th><th>Idea para la V1.1</th></tr></thead>
+          <tbody>
+            <tr><td>No hay fusible en la placa; la protección contra polaridad invertida depende del fusible externo</td><td>Fusible en la placa y un P-MOSFET o diodo contra polaridad invertida</td></tr>
+            <tr><td>Las líneas D+ y D− del USB-C van al ESP32 sin protección ESD</td><td>Un USBLC6-2SC6 en el USB, como el que ya protege el I2C</td></tr>
+            <tr><td>Los dos drivers comparten la señal EN</td><td>Una señal EN por driver, para soltar un motor sin soltar el otro</td></tr>
+            <tr><td>Conector XH para el calefactor, del orden de 3 A</td><td>Bornera de tornillo para cartuchos de más de ≈ 36 W a 12 V</td></tr>
+            <tr><td>Q1 y Q2 se manejan con 3,3 V</td><td>MOSFETs especificados para 2,5–3,3 V en la compuerta, o un driver de compuerta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Mientras tanto, va un fusible de 10 A en el cable positivo entre la fuente y la bornera de entrada. Si la fuente se conecta al revés, el TVS conduce como un diodo y es ese fusible el que corta.</p>
+    </section>
+
+    <section class="sec" id="estado">
+      <div class="sec-h"><b>07</b><h2>Estado</h2></div>
+      <ol class="steps">
+        <li data-s="hecho"><i></i><span>Hardware: placa principal</span><em>V1.0 fabricada</em></li>
+        <li data-s="proceso"><i></i><span>Firmware: PID, motores, sensores y protecciones</span><em>En desarrollo</em></li>
+        <li data-s="proceso"><i></i><span>Diseño mecánico: piezas 3D</span><em>Diseño e impresión</em></li>
+        <li><i></i><span>Pruebas de la máquina completa</span><em>Pendiente</em></li>
+      </ol>
+      <p>Las imágenes de esta página salen de los archivos de diseño: el render 3D y los Gerber de la V1.0.</p>
+    </section>
+
+    <section class="sec" id="archivos">
+      <div class="sec-h"><b>08</b><h2>Archivos</h2></div>
+      <div class="files">
+        <a class="file" href="https://github.com/Nostec-Dev/NST-FRC32" target="_blank" rel="noopener"><strong>Repositorio</strong><span>Documentación completa en español</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/hardware/NST-FRC32_Mainboard_Schematic.pdf" target="_blank" rel="noopener"><strong>Esquemático</strong><span>PDF · V1.0</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-FRC32/tree/main/hardware" target="_blank" rel="noopener"><strong>Archivos de fabricación</strong><span>Gerber, BOM, CPL y modelo 3D (OBJ)</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/docs/02-pines-y-conectores.md" target="_blank" rel="noopener"><strong>Pines y conectores</strong><span>Conector por conector y mapa del ESP32-S3</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/docs/05-puesta-en-marcha.md" target="_blank" rel="noopener"><strong>Puesta en marcha</strong><span>Pruebas paso a paso</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-FRC32/tree/main/firmware" target="_blank" rel="noopener"><strong>Firmware</strong><span>PlatformIO · en desarrollo</span></a>
+      </div>
+      <p>Hardware bajo licencia CERN-OHL-S-2.0 y firmware bajo GPLv3.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>Hugo Andrés Llanos Benítez · Nostec</span>
+    <span class="foot-links"><a href="../">Todos los proyectos</a><a href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

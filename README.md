@@ -4,44 +4,44 @@ Portafolio de **Hugo Andrés Llanos Benítez** bajo la marca **Nostec**: desarro
 
 Página: https://nostec-dev.github.io/maker-projects/
 
-- **Proyectos en proceso:**
-  - [NST-FRC32](https://github.com/Nostec-Dev/NST-FRC32), tarjeta de control de una recicladora de botellas PET en filamento.
-  - [Gestión de Placa CNC](03-gestion-placa-cnc/), placa de potencia de 4 capas para mi CNC: fuente de 48 a 24 V para la MKS DLC32 y control del husillo de 48 V. PCB, esquemático y BOM en EasyEDA.
-- **Desarrollos a medida:** proyectos por encargo, cada uno documentado con su hardware, firmware e interfaz. No se nombra al cliente.
+## Proyectos
 
-## Proyecto académico: GasShield 5LP
+| Sección | Proyecto | Qué es | Página | Diseño |
+|---|---|---|---|---|
+| Propios | NST-CPB48 | Placa de potencia de 48 V para CNC | [Ver](https://nostec-dev.github.io/maker-projects/nst-cpb48/) | [Repositorio](https://github.com/Nostec-Dev/NST-CPB48) |
+| Propios | NST-FRC32 | Placa de control para una recicladora de PET | [Ver](https://nostec-dev.github.io/maker-projects/nst-frc32/) | [Repositorio](https://github.com/Nostec-Dev/NST-FRC32) |
+| Por encargo | Digiflex | Ejercitador de agarre con Bluetooth | [Ver](https://nostec-dev.github.io/maker-projects/01-ejercitador-fuerza/documentacion/) | [Carpeta](01-ejercitador-fuerza/) |
+| Universidad | GasShield 5LP | Monitor de monóxido de carbono para PSoC 5LP | [Ver](https://nostec-dev.github.io/maker-projects/02-gasshield-5lp/) | [Carpeta](02-gasshield-5lp/) |
 
-Shield de monitoreo de CO (sensor MQ-7) para PSoC 5LP, Universidad Surcolombiana, 2026. Carpeta [`02-gasshield-5lp/`](02-gasshield-5lp/) con fotos y PDFs de documentación y bitácora.
-
-- **V1.0:** prototipo monocapa fabricado en fresadora CNC (FlatCAM + Mach3), probado.
-- **V2.0 / V2.1:** rediseño a doble capa FR-4 para ensamblaje SMD en JLCPCB, cotizado (USD 29,98 → USD 15,65), no fabricado.
-
-Equipo: [Ximena del Rocío Moreno](https://ximenamoreno24.github.io/portafolio-analogica/) · [David Santiago Mondragón](https://mondraaa.github.io/PORTAFOLIO/) · [Juan Sebastián Meneses](https://juansebastian09.github.io/JuanSMeneses/) · [Jhoan Sebastián Quiza](https://jhoan-1.github.io/portafolioSebastianQuiza/) · Hugo Andrés Llanos Benítez.
-
-## Desarrollos a medida
-
-| Código | Proyecto | Aplicación | Documentación |
-|---|---|---|---|
-| P01 | Digiflex | Fisioterapia de mano | [Ver documentación](https://nostec-dev.github.io/maker-projects/01-ejercitador-fuerza/documentacion/) · [carpeta](01-ejercitador-fuerza/) |
+- **Proyectos propios:** cada uno tiene su repositorio con el hardware, el firmware y la documentación completa. La página del portafolio resume el proyecto y enlaza al repositorio.
+- **Desarrollos por encargo:** equipos hechos para un cliente. No se nombra al cliente.
+- **Proyectos universitarios:** trabajos de curso en equipo; cada página dice qué parte hice yo.
 
 ## Cómo está organizado
 
 ```
 maker-projects/
-├── index.html                  Página principal del portafolio
-├── README.md                   Este archivo
-├── img/                        Imágenes de la página principal
-├── _plantilla/                 Guía para documentar un desarrollo nuevo
-├── .nojekyll                   Hace que GitHub Pages publique los archivos tal cual
-├── 03-gestion-placa-cnc/       Proyecto en proceso: hardware/ (EasyEDA y BOM), img/ y README
-└── 01-ejercitador-fuerza/      Un proyecto = una carpeta
-    ├── index.html              Aplicación del proyecto (si tiene)
-    ├── documentacion/          Página de documentación técnica
-    ├── README.md               Resumen, conexiones y uso
-    ├── firmware/               Códigos para Arduino IDE (cada uno en su carpeta)
-    └── img/                    Fotos y capturas
+├── index.html                  Inicio: lista de proyectos, sobre mí y contacto
+├── assets/
+│   ├── nostec.css              Estilos de todas las páginas (colores, letras, componentes)
+│   └── nostec.js               Índice de cada página, correo de contacto y enlaces viejos
+├── img/                        Ícono y la imagen para compartir el inicio
+├── nst-cpb48/                  Un proyecto = una carpeta
+│   ├── index.html              Página del proyecto
+│   └── img/                    miniatura.jpg, compartir.jpg y las imágenes de la página
+├── nst-frc32/
+├── 01-ejercitador-fuerza/      Digiflex
+│   ├── index.html              Panel en vivo (aplicación web por Bluetooth)
+│   ├── documentacion/          Página del proyecto
+│   ├── firmware/               Programas para Arduino IDE
+│   └── img/
+├── 02-gasshield-5lp/
+├── _plantilla/                 Plantilla y guía para agregar un proyecto
+└── .nojekyll                   Hace que GitHub Pages publique los archivos tal cual
 ```
+
+Las carpetas `01-` y `02-` conservan su nombre para no romper las direcciones que ya están en uso, como el panel en vivo de Digiflex.
 
 ## Proyecto nuevo
 
-Sigue la guía de [`_plantilla/README.md`](_plantilla/README.md).
+Sigue la guía de [`_plantilla/README.md`](_plantilla/README.md): copiar la plantilla, cambiar las imágenes y el texto, y agregar la entrada en el inicio. La guía también explica qué fotos, imágenes del diseño y mediciones preparar.

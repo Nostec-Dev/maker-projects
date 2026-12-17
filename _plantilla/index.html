@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<!--
+  PLANTILLA DE PAGINA DE PROYECTO · Nostec
+  1. Copia la carpeta _plantilla/ completa y renombrala (por ejemplo nst-xxx/).
+  2. Busca la palabra CAMBIA y reemplaza cada texto.
+  3. Borra las secciones que no necesites y ajusta el indice (Contenido).
+  La guia completa esta en _plantilla/README.md
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"> <!-- CAMBIA: borra esta línea en tu proyecto (evita que Google muestre la plantilla) -->
+<title>CAMBIA Nombre · Subtítulo corto · Nostec</title>
+<meta name="description" content="CAMBIA: una o dos frases que expliquen qué es el proyecto. Es lo que muestra Google.">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CAMBIA Nombre · Nostec">
+<meta property="og:description" content="CAMBIA: frase corta para cuando se comparte el enlace.">
+<!-- CAMBIA "carpeta" por el nombre de la carpeta del proyecto -->
+<meta property="og:image" content="https://nostec-dev.github.io/maker-projects/carpeta/img/compartir.jpg">
+<meta property="og:url" content="https://nostec-dev.github.io/maker-projects/carpeta/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/nostec.css">
+<script src="../assets/nostec.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación">
+  <div class="inner">
+    <a class="brand" href="../"><img src="../img/icono.png" alt="" width="28" height="28">Nostec</a>
+    <!-- CAMBIA la seccion: #propios (Proyectos propios), #encargos (Desarrollos por encargo) o #universidad (Proyectos universitarios) -->
+    <span class="crumb"><a href="../#propios">Proyectos propios</a> / CAMBIA Nombre</span>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="inner">
+    <div>
+      <!-- Etiqueta dorada: Proyecto propio, Por encargo o Universidad. Despues, el area (Potencia, Instrumentacion, IoT...) -->
+      <div class="kick"><span class="code">Proyecto propio</span> CAMBIA Área · Aplicación</div>
+      <h1>CAMBIA Nombre</h1>
+      <p class="subtitle">CAMBIA Qué es, en pocas palabras</p>
+      <p class="lead">CAMBIA: dos o tres líneas con qué hace el equipo, para quién y con qué tecnología principal.</p>
+      <dl class="facts">
+        <!-- data-s: hecho (verde), proceso (azul) o diseno (dorado) -->
+        <div><dt>Estado</dt><dd><span class="status" data-s="proceso">CAMBIA En desarrollo</span></dd></div>
+        <div><dt>Fecha</dt><dd>CAMBIA Mes 2027</dd></div>
+        <div><dt>Plataforma</dt><dd>CAMBIA ESP32 · EasyEDA</dd></div>
+      </dl>
+      <!-- Solo para trabajos en equipo (universidad): que hiciste tu. Si no aplica, borra este bloque. -->
+      <div class="role">
+        <b>Mi parte</b>
+        <p>CAMBIA: qué hiciste tú dentro del equipo.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Nostec-Dev/CAMBIA" target="_blank" rel="noopener">Repositorio en GitHub</a>
+        <a class="btn" href="https://github.com/Nostec-Dev/CAMBIA/blob/main/hardware/CAMBIA.pdf" target="_blank" rel="noopener">Esquemático (PDF)</a>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <a href="img/portada.jpg" target="_blank" rel="noopener"><img src="img/portada.jpg" alt="CAMBIA: describe la foto para quien no la puede ver" width="1200" height="900"></a>
+      <figcaption>CAMBIA Pie de foto corto</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="inner body">
+  <details class="toc" open>
+    <summary>Contenido</summary>
+    <ol>
+      <li><a href="#problema"><b>01</b>El problema</a></li>
+      <li><a href="#funcionamiento"><b>02</b>Cómo funciona</a></li>
+      <li><a href="#diseno"><b>03</b>Diseño</a></li>
+      <li><a href="#pruebas"><b>04</b>Pruebas y resultados</a></li>
+      <li><a href="#problemas"><b>05</b>Problemas resueltos</a></li>
+      <li><a href="#estado"><b>06</b>Estado</a></li>
+      <li><a href="#archivos"><b>07</b>Archivos</a></li>
+    </ol>
+  </details>
+
+  <main class="doc" id="contenido">
+    <section class="sec" id="problema">
+      <div class="sec-h"><b>01</b><h2>El problema</h2></div>
+      <p>CAMBIA: qué se necesitaba, en qué situación y por qué lo que había no servía.</p>
+      <p>CAMBIA: cómo lo resuelve el proyecto, en una o dos frases.</p>
+      <!-- Cifras principales: 3 o 6 bloques. Con 4 u 8, usa class="figures four" -->
+      <div class="figures">
+        <div class="fig"><b>12 V</b><span>CAMBIA Qué es esta cifra</span></div>
+        <div class="fig"><b>2 motores</b><span>CAMBIA</span></div>
+        <div class="fig"><b>≈ USD 10</b><span>CAMBIA</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="funcionamiento">
+      <div class="sec-h"><b>02</b><h2>Cómo funciona</h2></div>
+      <p>CAMBIA: explica el recorrido de la señal o de la energía.</p>
+      <!-- Diagrama de bloques: cada fila es un camino. class="node core" resalta el bloque principal -->
+      <div class="flow-wrap" aria-label="Diagrama de bloques">
+        <span class="flow-label">CAMBIA Medición</span>
+        <div class="flow">
+          <div class="node"><strong>CAMBIA Sensor</strong><span>Detalle</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node core"><strong>CAMBIA Microcontrolador</strong><span>Detalle</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>CAMBIA Salida</strong><span>Detalle</span></div>
+        </div>
+      </div>
+      <h3>Conexiones</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Conector</th><th>Va a</th></tr></thead>
+          <tbody>
+            <tr><td><code>CAMBIA</code></td><td>CAMBIA</td></tr>
+            <tr><td><code>CAMBIA</code></td><td>CAMBIA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="diseno">
+      <div class="sec-h"><b>03</b><h2>Diseño</h2></div>
+      <!-- Esquematico: class="shot white" para imagenes con fondo blanco -->
+      <figure class="shot white">
+        <a href="img/foto.jpg" target="_blank" rel="noopener"><img src="img/foto.jpg" alt="CAMBIA Esquemático" width="1200" height="900" loading="lazy"></a>
+        <figcaption>CAMBIA Esquemático · toca la imagen para abrirla</figcaption>
+      </figure>
+      <h3>Decisiones de diseño</h3>
+      <ul>
+        <li><strong>CAMBIA Componente o decisión:</strong> por qué se eligió y qué se descartó.</li>
+        <li><strong>CAMBIA:</strong> otra decisión.</li>
+      </ul>
+      <!-- Dos imagenes lado a lado (en celular quedan una debajo de la otra) -->
+      <div class="pair">
+        <figure class="shot"><a href="img/foto.jpg" target="_blank" rel="noopener"><img src="img/foto.jpg" alt="CAMBIA" width="1200" height="900" loading="lazy"></a><figcaption>CAMBIA Antes</figcaption></figure>
+        <figure class="shot"><a href="img/foto.jpg" target="_blank" rel="noopener"><img src="img/foto.jpg" alt="CAMBIA" width="1200" height="900" loading="lazy"></a><figcaption>CAMBIA Después</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="pruebas">
+      <div class="sec-h"><b>04</b><h2>Pruebas y resultados</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>Especificación</th><th>Medido</th></tr></thead>
+          <tbody>
+            <!-- class="ok" pinta en verde lo que cumple -->
+            <tr><td>CAMBIA Voltaje de salida</td><td>CAMBIA 5,0 ± 0,1 V</td><td class="ok">CAMBIA 5,02 V</td></tr>
+            <tr><td>CAMBIA</td><td>CAMBIA</td><td class="ok">CAMBIA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">CAMBIA: con qué se midió y en qué condiciones, y las limitaciones de la medición.</p>
+      <!-- Galeria: fotos verticales. Usa class="gallery wide" para horizontales y class="fit" en una foto para no recortarla -->
+      <div class="gallery">
+        <figure><a href="img/foto.jpg" target="_blank" rel="noopener"><img src="img/foto.jpg" alt="CAMBIA" loading="lazy"></a><figcaption>CAMBIA</figcaption></figure>
+        <figure><a href="img/foto.jpg" target="_blank" rel="noopener"><img src="img/foto.jpg" alt="CAMBIA" loading="lazy"></a><figcaption>CAMBIA</figcaption></figure>
+        <figure><a href="img/foto.jpg" target="_blank" rel="noopener"><img src="img/foto.jpg" alt="CAMBIA" loading="lazy"></a><figcaption>CAMBIA</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="problemas">
+      <div class="sec-h"><b>05</b><h2>Problemas resueltos</h2></div>
+      <ul>
+        <li><strong>CAMBIA Qué falló:</strong> la causa y cómo se arregló.</li>
+        <li><strong>CAMBIA:</strong> otro problema.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="estado">
+      <div class="sec-h"><b>06</b><h2>Estado</h2></div>
+      <!-- data-s="hecho" (verde) o "proceso" (azul). Sin data-s queda en gris (pendiente) -->
+      <ol class="steps">
+        <li data-s="hecho"><i></i><span>CAMBIA Diseño</span><em>Listo</em></li>
+        <li data-s="proceso"><i></i><span>CAMBIA Firmware</span><em>En desarrollo</em></li>
+        <li><i></i><span>CAMBIA Pruebas</span><em>Pendiente</em></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="archivos">
+      <div class="sec-h"><b>07</b><h2>Archivos</h2></div>
+      <div class="files">
+        <a class="file" href="https://github.com/Nostec-Dev/CAMBIA" target="_blank" rel="noopener"><strong>Repositorio</strong><span>Documentación completa</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/CAMBIA/blob/main/hardware/CAMBIA.pdf" target="_blank" rel="noopener"><strong>Esquemático</strong><span>PDF</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/CAMBIA/tree/main/hardware" target="_blank" rel="noopener"><strong>Archivos de fabricación</strong><span>Gerber, BOM y CPL</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/CAMBIA/tree/main/firmware" target="_blank" rel="noopener"><strong>Firmware</strong><span>PlatformIO</span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>Hugo Andrés Llanos Benítez · Nostec</span>
+    <span class="foot-links"><a href="../">Todos los proyectos</a><a href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

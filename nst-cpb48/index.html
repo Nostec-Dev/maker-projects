@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NST-CPB48 · Placa de potencia de 48 V para CNC · Nostec</title>
+<meta name="description" content="NST-CPB48: placa de 4 capas que baja de 48 a 24 V para una MKS DLC32 y enciende el husillo de 48 V con PWM. Circuito, PCB, revisiones, verificación y archivos.">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NST-CPB48 · Nostec">
+<meta property="og:description" content="Placa de potencia de 4 capas para CNC: fuente de 48 a 24 V con LM5116 y control del husillo de 48 V por PWM.">
+<meta property="og:image" content="https://nostec-dev.github.io/maker-projects/nst-cpb48/img/compartir.jpg">
+<meta property="og:url" content="https://nostec-dev.github.io/maker-projects/nst-cpb48/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/nostec.css">
+<script src="../assets/nostec.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación">
+  <div class="inner">
+    <a class="brand" href="../"><img src="../img/icono.png" alt="" width="28" height="28">Nostec</a>
+    <span class="crumb"><a href="../#propios">Proyectos propios</a> / NST-CPB48</span>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="inner">
+    <div>
+      <div class="kick"><span class="code">Proyecto propio</span> Potencia · CNC</div>
+      <h1>NST-CPB48</h1>
+      <p class="subtitle">Placa de potencia de 48 V para CNC</p>
+      <p class="lead">Placa de 4 capas para mi CNC Genmitsu 3020-PRO MAX: baja los 48 V de la fuente original a 24 V para una MKS DLC32 y enciende el husillo de 48 V con la señal PWM de la DLC32.</p>
+      <dl class="facts">
+        <div><dt>Estado</dt><dd><span class="status" data-s="diseno">Diseño terminado · por fabricar</span></dd></div>
+        <div><dt>Fecha</dt><dd>Diciembre 2026</dd></div>
+        <div><dt>Herramienta</dt><dd>EasyEDA Std</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Nostec-Dev/NST-CPB48" target="_blank" rel="noopener">Repositorio en GitHub</a>
+        <a class="btn" href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/hardware/NST-CPB48_Schematic_rev2.2.pdf" target="_blank" rel="noopener">Esquemático (PDF)</a>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <a href="img/vista-superior.png" target="_blank" rel="noopener"><img src="img/vista-superior.png" alt="Render de la cara superior de la NST-CPB48 con las cuatro borneras, el controlador LM5116, los inductores, los MOSFETs y los puntos de prueba" width="1200" height="1200"></a>
+      <figcaption>Cara superior · PCB rev 2.7 · render del archivo de diseño</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="inner body">
+  <details class="toc" open>
+    <summary>Contenido</summary>
+    <ol>
+      <li><a href="#problema"><b>01</b>El problema</a></li>
+      <li><a href="#funcionamiento"><b>02</b>Cómo funciona</a></li>
+      <li><a href="#circuito"><b>03</b>El circuito</a></li>
+      <li><a href="#pcb"><b>04</b>La PCB de 4 capas</a></li>
+      <li><a href="#revisiones"><b>05</b>Revisiones</a></li>
+      <li><a href="#verificacion"><b>06</b>Verificación</a></li>
+      <li><a href="#estado"><b>07</b>Estado y pruebas</a></li>
+      <li><a href="#archivos"><b>08</b>Archivos</a></li>
+    </ol>
+  </details>
+
+  <main class="doc" id="contenido">
+    <section class="sec" id="problema">
+      <div class="sec-h"><b>01</b><h2>El problema</h2></div>
+      <p>La Genmitsu 3020-PRO MAX V1 trae una fuente de <strong>48 V</strong> y un husillo de <strong>48 V</strong>. Le cambié la placa de fábrica por una <strong>MKS DLC32 con FluidNC</strong>, pero la DLC32 solo acepta de 12 a 24 V, así que no se puede conectar directo a la fuente original.</p>
+      <p>La NST-CPB48 lo resuelve en una sola tarjeta: protege la entrada de 48 V, genera 24 V con una fuente conmutada para la DLC32 y enciende el husillo con la salida PWM de la DLC32, de modo que FluidNC sigue controlando la velocidad. La máquina sigue usando su fuente original.</p>
+      <div class="figures">
+        <div class="fig"><b>48 → 24 V</b><span>Fuente para la DLC32</span></div>
+        <div class="fig"><b>≈ 3–4 A</b><span>Límite de corriente a 24 V</span></div>
+        <div class="fig"><b>212 kHz</b><span>Buck síncrono LM5116</span></div>
+        <div class="fig"><b>4 capas</b><span>70 × 70 mm</span></div>
+        <div class="fig"><b>IRFB4110</b><span>Husillo de 48 V por PWM</span></div>
+        <div class="fig"><b>53</b><span>Componentes, en una cara</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="funcionamiento">
+      <div class="sec-h"><b>02</b><h2>Cómo funciona</h2></div>
+      <p>La placa tiene dos caminos independientes: uno convierte la energía para la controladora y el otro conmuta la corriente del motor.</p>
+      <div class="flow-wrap" aria-label="Diagrama de bloques">
+        <span class="flow-label">Alimentación de la DLC32</span>
+        <div class="flow">
+          <div class="node"><strong>Fuente de 48 V</strong><span>Original de la CNC</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Protección</strong><span>Fusible · TVS · polaridad</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node core"><strong>Buck LM5116</strong><span>48 → 23,5 V · 212 kHz</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Filtro L2</strong><span>4,7 µH</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>MKS DLC32</strong><span>Bornera 24V_OUT</span></div>
+        </div>
+        <span class="flow-label">Husillo</span>
+        <div class="flow">
+          <div class="node"><strong>Puerto SPINDLE</strong><span>PWM de la DLC32</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>TLP250H</strong><span>Driver con optoacoplador</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node core"><strong>IRFB4110</strong><span>Conmuta el negativo</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Husillo de 48 V</strong><span>Bornera OUT_SPINDLE</span></div>
+        </div>
+      </div>
+
+      <h3>Conexiones</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bornera</th><th>Pin 1</th><th>Pin 2</th><th>Va a</th></tr></thead>
+          <tbody>
+            <tr><td><code>48V_IN</code></td><td>+ 48 V</td><td>GND</td><td>Fuente original de la CNC</td></tr>
+            <tr><td><code>24V_OUT</code></td><td>+ 24 V</td><td>GND</td><td>Entrada de alimentación de la DLC32</td></tr>
+            <tr><td><code>PWM_MKSDLC32</code></td><td>SPINDLE +</td><td>SPINDLE −</td><td>Puerto SPINDLE de la DLC32</td></tr>
+            <tr><td><code>OUT_SPINDLE</code></td><td>+ 48 V fijo</td><td>− (lo conmuta Q3)</td><td>Motor del husillo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">El pin 2 de <code>PWM_MKSDLC32</code> va al SPINDLE − de la DLC32 y no se une a la GND de esta placa: si se une, el interruptor interno de la DLC32 queda en corto.</p>
+    </section>
+
+    <section class="sec" id="circuito">
+      <div class="sec-h"><b>03</b><h2>El circuito</h2></div>
+      <figure class="shot white">
+        <a href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/hardware/NST-CPB48_Schematic_rev2.2.pdf" target="_blank" rel="noopener"><img src="img/esquematico.png" alt="Esquemático rev 2.2 dividido en bloques: entrada y protección, buck de 24 V con LM5116, filtro de salida y control del husillo" width="2600" height="1844" loading="lazy"></a>
+        <figcaption>Esquemático rev 2.2 · toca la imagen para abrir el PDF</figcaption>
+      </figure>
+
+      <h3>Entrada y protección</h3>
+      <ul>
+        <li><strong>F1, fusible ATO de 10 A.</strong> Debe ser para 58 V DC o más: los ATO comunes de carro son de 32 V y no sirven a 48 V.</li>
+        <li><strong>D1, TVS SMCJ51A.</strong> No conduce hasta 51 V y recorta los picos que llegan al conectar o al frenar el motor.</li>
+        <li><strong>Q1, P-MOSFET SQM100P10.</strong> Protección contra polaridad invertida casi sin caída de voltaje. El zener D2 limita su voltaje compuerta-fuente a 15 V.</li>
+      </ul>
+
+      <h3>Fuente de 24 V</h3>
+      <p>Es un buck síncrono. Q2 y Q4 (CSD19534Q5A de 100 V) conectan el nodo de conmutación a 48 V y a GND unas 212 000 veces por segundo, y L1 (33 µH) con los condensadores de salida promedia esa onda. Q4 hace el trabajo que en un buck simple haría un diodo, así que se pierde mucha menos energía en calor.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Función del LM5116</th><th>Cómo quedó</th></tr></thead>
+          <tbody>
+            <tr><td>Voltaje de salida</td><td>R1 = 22 kΩ y R2 = 1,2 kΩ sobre la referencia de 1,215 V → ≈ 23,5 V</td></tr>
+            <tr><td>Frecuencia</td><td>R3 = 15 kΩ → ≈ 212 kHz</td></tr>
+            <tr><td>Control</td><td>Corriente pico emulada: mide la corriente de Q4 en RSENSE de 15 mΩ, con sensado Kelvin</td></tr>
+            <tr><td>Límite de corriente</td><td>≈ 3–4 A en la salida de 24 V</td></tr>
+            <tr><td>Arranque suave</td><td>C9 = 100 nF → la salida sube en ≈ 12 ms</td></tr>
+            <tr><td>Bajo voltaje (UVLO)</td><td>Arranca con ≈ 37,5 V y se apaga por debajo de ≈ 34,4 V</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Control del husillo</h3>
+      <ul>
+        <li><strong>Entrada aislada.</strong> La salida SPINDLE de la DLC32 enciende el LED del optoacoplador del TLP250H, con ≈ 10 mA a través de R9.</li>
+        <li><strong>Driver.</strong> El TLP250H se alimenta con ≈ 15 V que salen de los 24 V (R8 y el zener D6) y carga la compuerta de Q3 a través de R10 = 10 Ω.</li>
+        <li><strong>Interruptor.</strong> Q3 (IRFB4110) conecta el negativo del motor a GND y el ciclo útil del PWM fija la velocidad. R13 mantiene la compuerta en 0 V para que el husillo nunca arranque solo.</li>
+        <li><strong>Rueda libre.</strong> D3 (MBR20100CT) le da camino de vuelta a la corriente del motor cuando Q3 se apaga.</li>
+      </ul>
+      <p>El cálculo de cada valor está en la <a href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/docs/02-calculos.md" target="_blank" rel="noopener">documentación del repositorio</a>.</p>
+    </section>
+
+    <section class="sec" id="pcb">
+      <div class="sec-h"><b>04</b><h2>La PCB de 4 capas</h2></div>
+      <p>Con 4 capas el buck tiene un plano de GND continuo justo debajo de los componentes: los lazos de corriente quedan cortos y el LM5116 tiene una referencia limpia. Además, el camino de 48 V del husillo se reparte entre la capa inferior y una capa interna.</p>
+      <div class="map">
+        <figure class="map-img">
+          <img src="img/vista-superior.png" alt="Cara superior de la placa con números sobre los bloques principales" width="1200" height="1200" loading="lazy">
+          <span class="mk" style="left:73.9%;top:80.9%">1</span>
+          <span class="mk" style="left:55.9%;top:63.5%">2</span>
+          <span class="mk" style="left:38%;top:73.7%">3</span>
+          <span class="mk" style="left:13.9%;top:64.5%">4</span>
+          <span class="mk" style="left:14.2%;top:50.6%">5</span>
+          <span class="mk" style="left:31.5%;top:31.6%">6</span>
+          <span class="mk" style="left:50.9%;top:20.8%">7</span>
+          <span class="mk" style="left:66.1%;top:41.8%">8</span>
+        </figure>
+        <ol class="legend">
+          <li><b>1</b><span>Entrada de 48 V<small>Fusible ATO de 10 A y TVS SMCJ51A</small></span></li>
+          <li><b>2</b><span>P-MOSFET SQM100P10<small>Protección contra polaridad invertida</small></span></li>
+          <li><b>3</b><span>LM5116<small>Controlador del buck de 48 a 24 V</small></span></li>
+          <li><b>4</b><span>MOSFETs CSD19534Q5A<small>Conmutación del buck · 100 V</small></span></li>
+          <li><b>5</b><span>Inductor de 33 µH<small>Etapa de potencia del buck</small></span></li>
+          <li><b>6</b><span>Filtro de 4,7 µH<small>Salida de 24 V para la DLC32</small></span></li>
+          <li><b>7</b><span>Driver TLP250H<small>Recibe el PWM de la DLC32</small></span></li>
+          <li><b>8</b><span>MOSFET IRFB4110<small>Enciende el husillo de 48 V</small></span></li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Capa</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Superior</td><td>Componentes, pistas de señal y rellenos de potencia</td></tr>
+            <tr><td>2 · Interna 1</td><td>Plano de GND completo</td></tr>
+            <tr><td>3 · Interna 2</td><td>Camino de 48 V y señales que cruzan bajo el plano</td></tr>
+            <tr><td>4 · Inferior</td><td>Rellenos de 48 V y GND en paralelo con los de arriba</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pair">
+        <figure class="shot"><a href="img/capas-rev2.7.jpg" target="_blank" rel="noopener"><img src="img/capas-rev2.7.jpg" alt="Las cuatro capas de cobre: superior, plano de GND, capa interna de 48 V e inferior" width="1300" height="1345" loading="lazy"></a><figcaption>Las 4 capas de cobre</figcaption></figure>
+        <figure class="shot"><a href="img/capa-superior-rev2.7.jpg" target="_blank" rel="noopener"><img src="img/capa-superior-rev2.7.jpg" alt="Capa superior con pistas, pads, serigrafía y puntos de prueba" width="1300" height="1300" loading="lazy"></a><figcaption>Capa superior y serigrafía</figcaption></figure>
+      </div>
+      <p>Las borneras quedan en los bordes para que los cables no pasen por encima de la placa, y la entrada de 48 V está lejos de la señal PWM. Hay 12 puntos de prueba de 1,8 mm con su nombre en la serigrafía y dos zonas libres para los disipadores de Q3 y D3. Las reglas de diseño (pistas de 0,3 mm, separación de 0,2 mm y vías de 0,3 mm) están dentro de lo estándar de JLCPCB, así que la placa no paga recargos.</p>
+    </section>
+
+    <section class="sec" id="revisiones">
+      <div class="sec-h"><b>05</b><h2>Revisiones</h2></div>
+      <p>La placa llegó a la rev 2.7 después de varias pasadas de revisión. Estos son los cambios que más pesaron.</p>
+
+      <h3>Rev 2.5 · red analógica junto al chip</h3>
+      <p>Los componentes de RT, SS, RAMP, COMP, FB y UVLO se movieron al lado de sus pines del LM5116. Las pistas de esas señales quedaron a menos de la mitad, lo que reduce el ruido que se acopla desde la conmutación. Además, ninguna pista pasa entre los pads de las resistencias y condensadores pequeños, para evitar puentes de soldadura.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Señal</th><th>Rev 2.4</th><th>Rev 2.5</th></tr></thead>
+          <tbody>
+            <tr><td>FB</td><td>26,2 mm</td><td class="ok">6,9 mm</td></tr>
+            <tr><td>COMP</td><td>22,5 mm</td><td class="ok">6,6 mm</td></tr>
+            <tr><td>RAMP</td><td>23,8 mm</td><td class="ok">10,7 mm</td></tr>
+            <tr><td>SS</td><td>21,5 mm</td><td class="ok">11,9 mm</td></tr>
+            <tr><td>RT</td><td>18,2 mm</td><td class="ok">9,2 mm</td></tr>
+            <tr><td>UVLO</td><td>24,7 mm</td><td class="ok">11,1 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot"><a href="img/ruteo-lm5116-rev2.4-vs-rev2.5.jpg" target="_blank" rel="noopener"><img src="img/ruteo-lm5116-rev2.4-vs-rev2.5.jpg" alt="Ruteo del LM5116 antes y después: las pistas de la red analógica quedan más cortas" width="1600" height="1150" loading="lazy"></a><figcaption>Ruteo del LM5116, rev 2.4 contra rev 2.5 · rojo: capa superior · verde: interna 2 · blanco: vías</figcaption></figure>
+
+      <h3>Rev 2.6 · revisión funcional y serigrafía</h3>
+      <p>Revisión funcional de todo el circuito, que es de donde salió el problema del límite de corriente corregido en la 2.7. También se llevó toda la serigrafía a 0,8 mm de alto para que se pueda leer en la placa fabricada; para que cupieran los textos se separaron los LEDs y se reacomodó la red analógica.</p>
+
+      <h3>Rev 2.7 · límite de corriente y vías</h3>
+      <ul>
+        <li><strong>RSENSE de 22 a 15 mΩ.</strong> En la revisión funcional se vio que con 22 mΩ el límite de corriente quedaba en ≈ 1,6–2,5 A, poco para la DLC32 con sus motores. Con 15 mΩ queda en ≈ 3–4 A.</li>
+        <li><strong>Vías separadas de los pads.</strong> En la rev 2.6 varias vías quedaban a 0,02 mm de los pads SMD, y en el ensamblaje la soldadura puede escurrirse por ellas y dejar una unión débil. Ahora quedan a 0,15 mm o más, salvo una junto a U3 a 0,13 mm. Las únicas vías dentro de pads son las térmicas de Q1, Q2, Q4 y U3, puestas a propósito.</li>
+      </ul>
+      <figure class="shot"><a href="img/vias-y-pads-rev2.6-vs-rev2.7.jpg" target="_blank" rel="noopener"><img src="img/vias-y-pads-rev2.6-vs-rev2.7.jpg" alt="Zona del LM5116: vías pegadas a los pads en la rev 2.6 y separadas en la rev 2.7" width="1600" height="1150" loading="lazy"></a><figcaption>Vías junto a los pads en la zona del LM5116, rev 2.6 contra rev 2.7</figcaption></figure>
+    </section>
+
+    <section class="sec" id="verificacion">
+      <div class="sec-h"><b>06</b><h2>Verificación</h2></div>
+      <p>Antes de dar la rev 2.7 por terminada se revisó el archivo de diseño completo:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Revisión</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>Continuidad</td><td>31 redes, ninguna abierta</td></tr>
+            <tr><td>Separación</td><td>Sin violaciones; la mínima medida es de 0,22 mm</td></tr>
+            <tr><td>Sobregrabado simulado de 0,1 a 0,3 mm</td><td>Ninguna red se abre</td></tr>
+            <tr><td>PCB contra esquemático</td><td>Iguales: 31 de 31 redes con las conexiones esperadas, pin por pin</td></tr>
+            <tr><td>Rellenos de cobre</td><td>19 zonas, sin solaparse, sin islas ni astillas</td></tr>
+            <tr><td>Serigrafía</td><td>Todos los textos a 0,8 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Es una verificación del diseño. La placa todavía no está fabricada, así que aún no hay mediciones reales.</p>
+    </section>
+
+    <section class="sec" id="estado">
+      <div class="sec-h"><b>07</b><h2>Estado y pruebas</h2></div>
+      <ol class="steps">
+        <li data-s="hecho"><i></i><span>Esquemático y cálculos</span><em>Rev 2.2</em></li>
+        <li data-s="hecho"><i></i><span>PCB de 4 capas revisada</span><em>Rev 2.7</em></li>
+        <li data-s="proceso"><i></i><span>Fabricación y ensamblaje en JLCPCB</span><em>Cotizada</em></li>
+        <li><i></i><span>Pruebas en la CNC</span><em>Pendiente</em></li>
+      </ol>
+      <p>La <a href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/docs/06-puesta-en-marcha.md" target="_blank" rel="noopener">puesta en marcha</a> está escrita paso a paso, con el valor esperado en cada punto de prueba: revisión sin energía, primer encendido sin cargas, salida de 24 V con carga, conexión de la DLC32, señal PWM sin el motor y prueba con el husillo.</p>
+      <p class="note">Una fuente de 48 V entrega mucha corriente: los cables se conectan y desconectan con la fuente apagada. El tab de D3 está a 48 V y el de Q3 es el negativo del motor; si comparten disipador o pueden tocar el chasis, van aislados.</p>
+    </section>
+
+    <section class="sec" id="archivos">
+      <div class="sec-h"><b>08</b><h2>Archivos</h2></div>
+      <div class="files">
+        <a class="file" href="https://github.com/Nostec-Dev/NST-CPB48" target="_blank" rel="noopener"><strong>Repositorio</strong><span>Documentación completa en español</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/hardware/NST-CPB48_Schematic_rev2.2.pdf" target="_blank" rel="noopener"><strong>Esquemático</strong><span>PDF · rev 2.2</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-CPB48/tree/main/hardware" target="_blank" rel="noopener"><strong>Diseño en EasyEDA</strong><span>Esquemático rev 2.2 y PCB rev 2.7</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/hardware/NST-CPB48_BOM_rev2.7.csv" target="_blank" rel="noopener"><strong>Lista de materiales</strong><span>CSV con códigos LCSC</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/docs/02-calculos.md" target="_blank" rel="noopener"><strong>Cálculos de diseño</strong><span>Salida, frecuencia, límite de corriente, UVLO</span></a>
+        <a class="file" href="https://github.com/Nostec-Dev/NST-CPB48/blob/main/docs/07-historial.md" target="_blank" rel="noopener"><strong>Historial de revisiones</strong><span>Qué cambió en cada versión y por qué</span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>Hugo Andrés Llanos Benítez · Nostec</span>
+    <span class="foot-links"><a href="../">Todos los proyectos</a><a href="https://github.com/Nostec-Dev" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
