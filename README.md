@@ -4,7 +4,9 @@ Portafolio de **Hugo Andrés Llanos Benítez** bajo la marca **Nostec**: desarro
 
 Página: https://nostec-dev.github.io/maker-projects/
 
-- **Proyecto en proceso:** [NST-FRC32](https://github.com/Nostec-Dev/NST-FRC32), tarjeta de control de una recicladora de botellas PET en filamento.
+- **Proyectos en proceso:**
+  - [NST-FRC32](https://github.com/Nostec-Dev/NST-FRC32), tarjeta de control de una recicladora de botellas PET en filamento.
+  - [Gestión de Placa CNC](03-gestion-placa-cnc/), placa de potencia de 4 capas para mi CNC: fuente de 48 a 24 V para la MKS DLC32 y control del husillo de 48 V. PCB, esquemático y BOM en EasyEDA.
 - **Desarrollos a medida:** proyectos por encargo, cada uno documentado con su hardware, firmware e interfaz. No se nombra al cliente.
 
 ## Proyecto académico: GasShield 5LP
@@ -31,6 +33,7 @@ maker-projects/
 ├── img/                        Imágenes de la página principal
 ├── _plantilla/                 Guía para documentar un desarrollo nuevo
 ├── .nojekyll                   Hace que GitHub Pages publique los archivos tal cual
+├── 03-gestion-placa-cnc/       Proyecto en proceso: hardware/ (EasyEDA y BOM), img/ y README
 └── 01-ejercitador-fuerza/      Un proyecto = una carpeta
     ├── index.html              Aplicación del proyecto (si tiene)
     ├── documentacion/          Página de documentación técnica

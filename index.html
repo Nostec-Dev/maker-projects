@@ -151,7 +151,7 @@ section > .inner { padding-block: 64px; }
 .parts span { font-size: 14px; }
 .parts small { display: block; color: var(--faint); font: 12px/1.4 var(--font-mono); }
 
-.case { display: grid; gap: 26px; }
+.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .case h3 { margin: 0; font: 600 26px/1.2 var(--font-sans); letter-spacing: -0.02em; }
 .case .kicker { font: 12px/1.4 var(--font-mono); color: var(--faint); margin-top: 4px; }
 .case h4 { margin: 0 0 6px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
@@ -169,6 +169,8 @@ section > .inner { padding-block: 64px; }
 .step[data-s="done"] i { background: var(--good); border-color: var(--good); }
 .step[data-s="doing"] i { border-color: var(--warn); background: radial-gradient(var(--warn) 40%, transparent 45%); }
 .step em { font: normal 12px/1 var(--font-mono); color: var(--faint); }
+.version .feature { margin-top: 0; }
+.version > .sec-lead { margin: 0; }
 
 /* Proyectos */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
@@ -315,7 +317,7 @@ footer a:hover { color: var(--ink); }
     <h1>Hugo Andrés Llanos Benítez<span>Desarrollo de hardware, sistemas embebidos y automatización</span></h1>
     <p>Diseño y desarrollo de equipos electrónicos de principio a fin: arquitectura del circuito, diseño de PCB, firmware para microcontroladores y prototipado mecánico en impresión 3D.</p>
     <div class="cta">
-      <a class="btn primary" href="#destacado">Ver proyecto en proceso</a>
+      <a class="btn primary" href="#destacado">Ver proyectos en proceso</a>
       <a class="btn" href="#proyectos">Todos los proyectos</a>
     </div>
     <div class="tools" aria-label="Herramientas">
@@ -327,64 +329,144 @@ footer a:hover { color: var(--ink); }
 <main>
   <section id="destacado" aria-labelledby="t-destacado">
     <div class="inner">
-      <span class="tag"><span class="ref">U1</span> Proyecto en proceso</span>
-      <h2 class="sec" id="t-destacado">NST-FRC32: recicladora de botellas PET en filamento</h2>
-      <p class="sec-lead">Sistema de código abierto que transforma botellas PET en filamento para impresión 3D. Responsable del diseño de la tarjeta de control principal.</p>
+      <span class="tag"><span class="ref">U1</span> Proyectos en proceso</span>
+      <h2 class="sec" id="t-destacado">Hardware propio en desarrollo</h2>
+      <p class="sec-lead">Dos placas que estoy diseñando ahora. Elige una para ver el detalle.</p>
 
-      <div class="feature">
-        <figure class="board">
-          <div class="stage" id="stage">
-            <img src="img/nst-frc32-placa.png" alt="Render 3D de la placa principal NST-FRC32 con el módulo ESP32-S3, dos zócalos para drivers de motor, MOSFETs, borneras y conector USB-C" width="687" height="669">
-          </div>
-          <figcaption><span>Placa principal · V1.0 · render 3D</span><span>Toca un número</span></figcaption>
-          <ol class="parts" id="parts"></ol>
-        </figure>
+      <div class="vtabs" role="tablist" aria-label="Proyectos en proceso">
+        <button type="button" role="tab" id="tab-frc32" aria-controls="frc32" aria-selected="true"><b>01</b>NST-FRC32 · Recicladora PET</button>
+        <button type="button" role="tab" id="tab-placa-cnc" aria-controls="placa-cnc" aria-selected="false"><b>02</b>Gestión de Placa CNC</button>
+      </div>
 
-        <div class="case">
-          <div>
-            <h3>Placa principal NST-FRC32</h3>
-            <div class="kicker">Hardware open source · Diseñado por Hugo Andrés Llanos Benítez · Nostec</div>
-          </div>
+      <!-- ===================== NST-FRC32 ===================== -->
+      <div class="version" id="frc32" role="tabpanel" aria-labelledby="tab-frc32">
+        <p class="sec-lead">Sistema de código abierto que transforma botellas PET en filamento para impresión 3D. Responsable del diseño de la tarjeta de control principal.</p>
 
-          <div class="specs">
-            <div class="spec"><b>ESP32-S3</b><span>16 MB flash · 8 MB PSRAM</span></div>
-            <div class="spec"><b>12 / 24 V</b><span>Entrada DC</span></div>
-            <div class="spec"><b>2 motores</b><span>Drivers A4988</span></div>
-            <div class="spec"><b>2 salidas</b><span>MOSFET de potencia</span></div>
-            <div class="spec"><b>73</b><span>Componentes</span></div>
-            <div class="spec"><b>≈ 13 USD</b><span>En componentes (BOM)</span></div>
-          </div>
+        <div class="feature">
+          <figure class="board">
+            <div class="stage" id="stage">
+              <img src="img/nst-frc32-placa.png" alt="Render 3D de la placa principal NST-FRC32 con el módulo ESP32-S3, dos zócalos para drivers de motor, MOSFETs, borneras y conector USB-C" width="687" height="669">
+            </div>
+            <figcaption><span>Placa principal · V1.0 · render 3D</span><span>Toca un número</span></figcaption>
+            <ol class="parts" id="parts"></ol>
+          </figure>
 
-          <div>
-            <h4>Desafío técnico</h4>
-            <p>Integrar en una sola tarjeta el control de temperatura del bloque calefactor, dos motores paso a paso (tracción y bobinado) y la medición del filamento con un sensor de efecto Hall, operando de forma segura con alimentación de 12 o 24 V.</p>
-          </div>
+          <div class="case">
+            <div>
+              <h3>Placa principal NST-FRC32</h3>
+              <div class="kicker">Hardware open source · Diseñado por Hugo Andrés Llanos Benítez · Nostec</div>
+            </div>
 
-          <div>
-            <h4>Decisiones de diseño</h4>
-            <ul>
-              <li><strong>Protección de entrada:</strong> diodo TVS SMCJ28A contra picos de voltaje y protección ESD en el USB-C y en las entradas.</li>
-              <li><strong>Dos etapas de alimentación:</strong> fuente conmutada a 5 V (SXL1509) y regulador a 3,3 V (AMS1117) para el ESP32.</li>
-              <li><strong>Potencia:</strong> MOSFETs AOD4184A para el calentador y el ventilador, con control PID de temperatura por termistor.</li>
-              <li><strong>Motores:</strong> zócalos para dos drivers A4988 con selección de micropasos por interruptores.</li>
-              <li><strong>Lista para fabricar:</strong> Gerber, BOM y archivo de posiciones para ensamblaje SMT en JLCPCB.</li>
-            </ul>
-          </div>
+            <div class="specs">
+              <div class="spec"><b>ESP32-S3</b><span>16 MB flash · 8 MB PSRAM</span></div>
+              <div class="spec"><b>12 / 24 V</b><span>Entrada DC</span></div>
+              <div class="spec"><b>2 motores</b><span>Drivers A4988</span></div>
+              <div class="spec"><b>2 salidas</b><span>MOSFET de potencia</span></div>
+              <div class="spec"><b>73</b><span>Componentes</span></div>
+              <div class="spec"><b>≈ 13 USD</b><span>En componentes (BOM)</span></div>
+            </div>
 
-          <div>
-            <h4>Avance</h4>
-            <div class="progress">
-              <div class="step" data-s="done"><i></i><span>Hardware: placa principal</span><em>V1.0 lista</em></div>
-              <div class="step" data-s="doing"><i></i><span>Firmware: PID, motores y sensores</span><em>En desarrollo</em></div>
-              <div class="step" data-s="next"><i></i><span>Diseño mecánico: piezas 3D</span><em>Pendiente</em></div>
+            <div>
+              <h4>Desafío técnico</h4>
+              <p>Integrar en una sola tarjeta el control de temperatura del bloque calefactor, dos motores paso a paso (tracción y bobinado) y la medición del filamento con un sensor de efecto Hall, operando de forma segura con alimentación de 12 o 24 V.</p>
+            </div>
+
+            <div>
+              <h4>Decisiones de diseño</h4>
+              <ul>
+                <li><strong>Protección de entrada:</strong> diodo TVS SMCJ28A contra picos de voltaje y protección ESD en el USB-C y en las entradas.</li>
+                <li><strong>Dos etapas de alimentación:</strong> fuente conmutada a 5 V (SXL1509) y regulador a 3,3 V (AMS1117) para el ESP32.</li>
+                <li><strong>Potencia:</strong> MOSFETs AOD4184A para el calentador y el ventilador, con control PID de temperatura por termistor.</li>
+                <li><strong>Motores:</strong> zócalos para dos drivers A4988 con selección de micropasos por interruptores.</li>
+                <li><strong>Lista para fabricar:</strong> Gerber, BOM y archivo de posiciones para ensamblaje SMT en JLCPCB.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Avance</h4>
+              <div class="progress">
+                <div class="step" data-s="done"><i></i><span>Hardware: placa principal</span><em>V1.0 lista</em></div>
+                <div class="step" data-s="doing"><i></i><span>Firmware: PID, motores y sensores</span><em>En desarrollo</em></div>
+                <div class="step" data-s="next"><i></i><span>Diseño mecánico: piezas 3D</span><em>Pendiente</em></div>
+              </div>
+            </div>
+
+            <div class="cta">
+              <a class="btn primary" href="https://github.com/Nostec-Dev/NST-FRC32" target="_blank" rel="noopener">Ver repositorio</a>
+              <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/hardware/NST-FRC32_Mainboard_Schematic.pdf" target="_blank" rel="noopener">Esquemático (PDF)</a>
+              <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/tree/main/hardware" target="_blank" rel="noopener">Archivos de fabricación</a>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div class="cta">
-            <a class="btn primary" href="https://github.com/Nostec-Dev/NST-FRC32" target="_blank" rel="noopener">Ver repositorio</a>
-            <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/blob/main/hardware/NST-FRC32_Mainboard_Schematic.pdf" target="_blank" rel="noopener">Esquemático (PDF)</a>
-            <a class="btn" href="https://github.com/Nostec-Dev/NST-FRC32/tree/main/hardware" target="_blank" rel="noopener">Archivos de fabricación</a>
+      <!-- ===================== GESTION DE PLACA CNC ===================== -->
+      <div class="version" id="placa-cnc" role="tabpanel" aria-labelledby="tab-placa-cnc" hidden>
+        <p class="sec-lead">Placa de 4 capas para mi CNC Genmitsu 3020-PRO MAX, a la que le cambié la placa de fábrica por una MKS DLC32 con FluidNC. Con ella sigo usando la fuente original de 48 V: genera 24 V para la DLC32 y enciende el husillo de 48 V con la señal PWM de la DLC32.</p>
+
+        <div class="feature">
+          <figure class="board">
+            <div class="stage" id="stage-cnc">
+              <img src="03-gestion-placa-cnc/img/vista-superior.png" alt="Vista superior de la placa de 4 capas con las borneras de 48 V, 24 V, PWM y husillo, el controlador LM5116, los inductores, los MOSFETs y los puntos de prueba" width="1200" height="1200" loading="lazy">
+            </div>
+            <figcaption><span>Vista superior · rev 2.7 · render del diseño</span><span>Toca un número</span></figcaption>
+            <ol class="parts" id="parts-cnc"></ol>
+          </figure>
+
+          <div class="case">
+            <div>
+              <span class="state quote"><i></i>Diseño terminado · por fabricar</span>
+              <h3 style="margin-top:12px">Gestión de Placa CNC</h3>
+              <div class="kicker">Proyecto propio · Diseñado por Hugo Andrés Llanos Benítez · Nostec · EasyEDA</div>
+            </div>
+
+            <div class="specs">
+              <div class="spec"><b>48 → 24 V</b><span>Fuente para la DLC32</span></div>
+              <div class="spec"><b>4 capas</b><span>70 × 70 mm</span></div>
+              <div class="spec"><b>LM5116</b><span>Buck síncrono · 212 kHz</span></div>
+              <div class="spec"><b>≈ 3–4 A</b><span>Límite de corriente a 24 V</span></div>
+              <div class="spec"><b>IRFB4110</b><span>Husillo de 48 V por PWM</span></div>
+              <div class="spec"><b>53</b><span>Componentes</span></div>
+            </div>
+
+            <div>
+              <h4>Desafío técnico</h4>
+              <p>La MKS DLC32 funciona con 12 a 24 V, pero la fuente de la CNC y el husillo son de 48 V. La placa tenía que bajar de 48 a 24 V con una fuente conmutada y, en la misma tarjeta, conmutar la corriente del husillo con la señal PWM de la DLC32, con protección contra picos y contra conexiones al revés.</p>
+            </div>
+
+            <div>
+              <h4>Decisiones de diseño</h4>
+              <ul>
+                <li><strong>Protección de entrada:</strong> fusible ATO de 10 A, TVS SMCJ51A y P-MOSFET SQM100P10 contra polaridad inversa.</li>
+                <li><strong>Fuente de 24 V:</strong> buck síncrono LM5116 con MOSFETs CSD19534Q5A de 100 V, arranque suave de 12 ms, apagado por bajo voltaje (≈ 34 V) y sensado de corriente con 15 mΩ.</li>
+                <li><strong>Husillo:</strong> MOSFET IRFB4110 con driver TLP250H; la salida SPINDLE de la DLC32 entra por su optoacoplador. Diodo MBR20100CT de rueda libre.</li>
+                <li><strong>4 capas:</strong> plano interno de GND, capa interna para el camino de 48 V y zonas libres para disipadores.</li>
+                <li><strong>Para depurar:</strong> 12 puntos de prueba para el multímetro y LEDs de 48 V, 24 V y husillo.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Avance</h4>
+              <div class="progress">
+                <div class="step" data-s="done"><i></i><span>Esquemático y cálculos</span><em>Rev 2.2</em></div>
+                <div class="step" data-s="done"><i></i><span>PCB de 4 capas revisada</span><em>Rev 2.7</em></div>
+                <div class="step" data-s="doing"><i></i><span>Fabricación y ensamblaje en JLCPCB</span><em>Cotizada</em></div>
+                <div class="step" data-s="next"><i></i><span>Pruebas en la CNC</span><em>Pendiente</em></div>
+              </div>
+            </div>
+
+            <div class="cta">
+              <a class="btn primary" href="https://github.com/Nostec-Dev/maker-projects/tree/main/03-gestion-placa-cnc" target="_blank" rel="noopener">Ver archivos</a>
+              <a class="btn" href="03-gestion-placa-cnc/img/esquematico.png" target="_blank" rel="noopener">Esquemático</a>
+              <a class="btn" href="https://github.com/Nostec-Dev/maker-projects/blob/main/03-gestion-placa-cnc/hardware/BOM_LCSC_Gestion-de-Placa_rev2.7.csv" target="_blank" rel="noopener">Lista de materiales</a>
+            </div>
           </div>
+        </div>
+
+        <div class="gal" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr))">
+          <figure class="fit"><a href="03-gestion-placa-cnc/img/capas.jpg" target="_blank" rel="noopener"><img src="03-gestion-placa-cnc/img/capas.jpg" alt="Las cuatro capas de cobre: superior, plano de GND, capa interna de 48 V e inferior" loading="lazy" style="background:#14161a"></a><figcaption>Las 4 capas de cobre</figcaption></figure>
+          <figure class="fit"><a href="03-gestion-placa-cnc/img/capa-superior.jpg" target="_blank" rel="noopener"><img src="03-gestion-placa-cnc/img/capa-superior.jpg" alt="Capa superior con pistas, pads, serigrafía y puntos de prueba" loading="lazy" style="background:#0d2238"></a><figcaption>Capa superior y serigrafía</figcaption></figure>
+          <figure class="fit"><a href="03-gestion-placa-cnc/img/esquematico.png" target="_blank" rel="noopener"><img src="03-gestion-placa-cnc/img/esquematico.png" alt="Esquemático con la entrada de 48 V, el buck a 24 V, el controlador LM5116 y el driver del husillo" loading="lazy"></a><figcaption>Esquemático rev 2.2</figcaption></figure>
         </div>
       </div>
     </div>
@@ -662,12 +744,12 @@ footer a:hover { color: var(--ink); }
         <div class="about-text">
           <h2 class="sec" id="t-sobre">Perfil</h2>
           <p>Estudiante de Ingeniería Electrónica en la Universidad Surcolombiana, con enfoque en electrónica y mecatrónica. Mi trabajo integra el diseño de circuitos impresos, la programación de microcontroladores y el prototipado 3D para desarrollar soluciones de automatización e instrumentación.</p>
-          <p>Bajo la marca <strong>Nostec</strong> desarrollo proyectos desde el concepto hasta el equipo funcional, como la tarjeta de control de NST-FRC32, una recicladora de PET en filamento, y Digiflex, un dispositivo de rehabilitación con monitoreo por Bluetooth.</p>
+          <p>Bajo la marca <strong>Nostec</strong> desarrollo proyectos desde el concepto hasta el equipo funcional, como la tarjeta de control de NST-FRC32, una recicladora de PET en filamento, y Digiflex, un dispositivo de rehabilitación con monitoreo por Bluetooth. Ahora diseño una placa de potencia de 4 capas para mi CNC, con fuente de 48 a 24 V y control del husillo.</p>
           <p>En la universidad hice parte del equipo de <strong>GasShield 5LP</strong>, un shield de monitoreo de CO para PSoC 5LP: fabriqué la primera versión en fresadora CNC y participamos en su rediseño para ensamblaje SMD en JLCPCB.</p>
         </div>
         <div class="skills" aria-label="Habilidades">
           <div class="skill"><h3>Microcontroladores</h3><ul><li>ESP32 · ESP32-S3</li><li>PSoC 5LP</li><li>Arduino</li><li>PlatformIO</li><li>C / C++</li><li>Bluetooth BLE</li></ul></div>
-          <div class="skill"><h3>Diseño de placas</h3><ul><li>EasyEDA</li><li>Esquemáticos</li><li>Gerber · BOM · CPL</li><li>Protección ESD y TVS</li><li>Ensamblaje SMT</li><li>DFM · BOM Basic JLCPCB</li></ul></div>
+          <div class="skill"><h3>Diseño de placas</h3><ul><li>EasyEDA</li><li>Esquemáticos</li><li>PCB de 4 capas</li><li>Gerber · BOM · CPL</li><li>Protección ESD y TVS</li><li>Ensamblaje SMT</li><li>DFM · BOM Basic JLCPCB</li></ul></div>
           <div class="skill"><h3>Prototipado 3D</h3><ul><li>Impresión 3D</li><li>Carcasas a medida</li><li>Piezas mecánicas</li><li>Ensamble del equipo</li></ul></div>
           <div class="skill"><h3>Fabricación de PCB</h3><ul><li>Fresado CNC</li><li>FlatCAM</li><li>Mach3</li><li>Soldadura THT</li></ul></div>
           <div class="skill"><h3>Automatización y sensores</h3><ul><li>Control PID</li><li>Motores paso a paso</li><li>MOSFET · DC-DC</li><li>Celdas de carga</li><li>Efecto Hall</li><li>Ultrasonido</li><li>Sensores de gas MQ</li></ul></div>
@@ -716,6 +798,18 @@ const PARTES = [
   { x: 61.1, y: 89.7, nombre: "USB-C", detalle: "Programación con protección ESD" },
 ];
 
+// Gestion de Placa CNC (posiciones medidas sobre el render de la rev 2.7)
+const PARTES_CNC = [
+  { x: 73.9, y: 80.9, nombre: "Entrada de 48 V", detalle: "Fusible ATO 10 A y TVS SMCJ51A" },
+  { x: 55.9, y: 63.5, nombre: "P-MOSFET SQM100P10", detalle: "Protección contra polaridad inversa" },
+  { x: 38.0, y: 73.7, nombre: "LM5116", detalle: "Controlador del buck 48 → 24 V" },
+  { x: 13.9, y: 64.5, nombre: "MOSFETs CSD19534Q5A", detalle: "Conmutación del buck · 100 V" },
+  { x: 14.2, y: 50.6, nombre: "Inductor de 33 µH", detalle: "Etapa de potencia del buck" },
+  { x: 31.5, y: 31.6, nombre: "Filtro de 4,7 µH", detalle: "Salida de 24 V para la DLC32" },
+  { x: 50.9, y: 20.8, nombre: "Driver TLP250H", detalle: "Recibe el PWM de la DLC32" },
+  { x: 66.1, y: 41.8, nombre: "MOSFET IRFB4110", detalle: "Enciende el husillo de 48 V" },
+];
+
 // ===================== LISTA DE PROYECTOS =====================
 // Agrega un bloque por proyecto. La pagina los ordena por codigo.
 // categorias: una o varias de CATEGORIAS. foto: imagen horizontal 4:3 dentro de la carpeta del proyecto.
@@ -748,12 +842,12 @@ function el(tag, attrs, texto) {
   return e;
 }
 
-// Puntos sobre la placa y su lista
-(function placa() {
-  const stage = $("stage"), lista = $("parts");
+// Puntos sobre cada placa y su lista
+function placa(stageId, listaId, partes) {
+  const stage = $(stageId), lista = $(listaId);
   const pins = [], items = [];
   function marcar(i, on) { pins[i].classList.toggle("on", on); items[i].classList.toggle("on", on); }
-  PARTES.forEach((p, i) => {
+  partes.forEach((p, i) => {
     const pin = el("span", { class: "pin", "aria-hidden": "true" }, String(i + 1));
     pin.style.left = p.x + "%"; pin.style.top = p.y + "%";
     stage.append(pin); pins.push(pin);
@@ -770,7 +864,9 @@ function el(tag, attrs, texto) {
     li.addEventListener("blur", () => marcar(i, false));
     li.addEventListener("click", () => { items.forEach((_, j) => marcar(j, j === i)); });
   });
-})();
+}
+placa("stage", "parts", PARTES);
+placa("stage-cnc", "parts-cnc", PARTES_CNC);
 
 // Enlace al codigo en GitHub, deducido de la direccion de GitHub Pages
 function enlaceCodigo(carpeta) {
@@ -831,20 +927,35 @@ const usadas = CATEGORIAS.filter((c) => PROYECTOS.some((p) => (p.categorias || [
 $("q").addEventListener("input", pintar);
 pintar();
 
-// Pestanas de versiones del GasShield
-(function versiones() {
-  const tabs = document.querySelectorAll('.vtabs [role="tab"]');
-  function abrir(t) {
-    tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => abrir(t));
-    t.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; abrir(n); n.focus();
+// Pestanas: proyectos en proceso y versiones del GasShield (cada grupo por separado)
+(function pestanas() {
+  document.querySelectorAll(".vtabs").forEach((grupo) => {
+    const tabs = grupo.querySelectorAll('[role="tab"]');
+    function abrir(t) {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => abrir(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; abrir(n); n.focus();
+      });
     });
+    abrir(tabs[0]);
   });
-  abrir(tabs[0]);
+  // Enlace directo a una pestana, por ejemplo .../maker-projects/#placa-cnc
+  function desdeEnlace(saltar) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const tab = id && document.querySelector('[role="tab"][aria-controls="' + CSS.escape(id) + '"]');
+    if (!tab) return;
+    tab.click();
+    if (!saltar) return;
+    const barra = document.querySelector(".nav").offsetHeight + 16;
+    scrollTo({ top: tab.closest(".vtabs").getBoundingClientRect().top + scrollY - barra });
+  }
+  desdeEnlace(false);   // abre la pestana antes de que el navegador salte al enlace
+  addEventListener("load", () => setTimeout(() => desdeEnlace(true), 0));   // y luego deja visibles las pestanas
+  addEventListener("hashchange", () => desdeEnlace(true));
 })();
 
 // Correo de contacto: se arma aqui para que los programas de spam no lo lean del codigo
