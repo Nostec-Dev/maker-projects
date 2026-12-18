@@ -1,0 +1,10 @@
+# Configuración de GitHub Pages
+#
+# GitHub Pages arma la página con Jekyll. Jekyll no publica las carpetas ni
+# los archivos cuyo nombre empieza con guion bajo, como _plantilla/: siguen en
+# el repositorio para copiarlos, pero no aparecen en la página.
+#
+# Lo que está en "exclude" tampoco se publica.
+exclude:
+  - README.md
+  - 01-ejercitador-fuerza/README.md

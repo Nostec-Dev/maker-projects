@@ -36,12 +36,12 @@ maker-projects/
 │   ├── firmware/               Programas para Arduino IDE
 │   └── img/
 ├── 02-gasshield-5lp/
-├── _plantilla/                 Plantilla y guía para agregar un proyecto
-└── .nojekyll                   Hace que GitHub Pages publique los archivos tal cual
+├── _plantilla/                 Plantilla y guía para agregar un proyecto (no se publica)
+└── _config.yml                 Configuración de GitHub Pages: qué no se publica
 ```
 
 Las carpetas `01-` y `02-` conservan su nombre para no romper las direcciones que ya están en uso, como el panel en vivo de Digiflex.
 
 ## Proyecto nuevo
 
-Sigue la guía de [`_plantilla/README.md`](_plantilla/README.md): copiar la plantilla, cambiar las imágenes y el texto, y agregar la entrada en el inicio. La guía también explica qué fotos, imágenes del diseño y mediciones preparar.
+La plantilla está en el repositorio pero no en la página, porque GitHub Pages no publica lo que empieza con `_`. Sigue la guía de [`_plantilla/README.md`](_plantilla/README.md): copiar la plantilla, cambiar las imágenes y el texto, y agregar la entrada en el inicio. La guía también explica qué fotos, imágenes del diseño y mediciones preparar.

@@ -2,13 +2,15 @@
 
 Cada proyecto del portafolio tiene **una carpeta con su propia página** (`<carpeta>/index.html`) y **una entrada en la lista del inicio** (`index.html` de la raíz). Esta carpeta es el punto de partida: [`index.html`](index.html) trae todas las secciones y componentes ya armados, con la palabra `CAMBIA` donde va tu texto.
 
+Esta carpeta **no se publica en la página**: GitHub Pages no publica lo que empieza con guion bajo (`_`). Está en el repositorio solo para copiarla, así que puedes dejarla tal cual.
+
 Ejemplos terminados: [NST-CPB48](../nst-cpb48/index.html), [NST-FRC32](../nst-frc32/index.html), [Digiflex](../01-ejercitador-fuerza/documentacion/index.html) y [GasShield 5LP](../02-gasshield-5lp/index.html).
 
 ## Agregar un proyecto en 5 pasos
 
-1. **Copia la carpeta `_plantilla/`** y renómbrala con un nombre corto, en minúsculas y con guiones: el código para los proyectos propios (`nst-xxx`) o un nombre descriptivo para los demás (`aforo-parqueaderos`). La página queda en `https://nostec-dev.github.io/maker-projects/<carpeta>/`.
+1. **Copia la carpeta `_plantilla/`** y renómbrala con un nombre corto, en minúsculas y con guiones: el código para los proyectos propios (`nst-xxx`) o un nombre descriptivo para los demás (`aforo-parqueaderos`). No empieces el nombre con `_`, porque esas carpetas no se publican. La página queda en `https://nostec-dev.github.io/maker-projects/<carpeta>/`.
 2. **Cambia las imágenes** de `<carpeta>/img/` por las tuyas, con los mismos nombres (tabla de abajo). Borra `foto.jpg` cuando ya no la uses.
-3. **Edita `<carpeta>/index.html`:** busca cada `CAMBIA` y reemplázalo, incluida la línea `noindex` del principio, que se borra. Elimina las secciones que no uses y ajusta el índice (`Contenido`) para que los números sigan en orden.
+3. **Edita `<carpeta>/index.html`:** busca cada `CAMBIA` y reemplázalo. Elimina las secciones que no uses y ajusta el índice (`Contenido`) para que los números sigan en orden.
 4. **Agrega la entrada en el inicio:** en el `index.html` de la raíz, copia un bloque `<li class="entry">` dentro de la sección que corresponde y ponlo arriba del más antiguo.
 5. **Sube los cambios** a `main`. GitHub Pages publica en uno o dos minutos.
 
